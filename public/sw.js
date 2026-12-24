@@ -1,5 +1,5 @@
 // 點點板 Service Worker：HTML/JS/CSS 走 network-first，/api 不快取
-const CACHE_NAME = 'dotboard-v20';
+const CACHE_NAME = 'dotboard-v21';
 const PRECACHE = [
   '/', '/index.html', '/css/app.css?v=17', '/js/app.js?v=17', '/img/hero-v1.webp', '/img/empty-v1.webp', '/manifest.webmanifest',
   '/icons/favicon-v1.png', '/icons/apple-touch-icon-v1.png', '/icons/icon-192-v1.png', '/icons/icon-512-v1.png', '/icons/maskable-512-v1.png',
