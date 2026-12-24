@@ -1,0 +1,14 @@
+{
+  "name": "點點板",
+  "enName": "DotBoard",
+  "skin": "ocean",
+  "icon": { "type": "auto", "image": "", "text": "" },
+  "footer": {
+    "show": true,
+    "emoji": "✨",
+    "badge": "王老師的教學實驗室",
+    "link": "",
+    "copyright": "© 2026 王老師",
+    "motto": "一起把課堂變好玩"
+  }
+}

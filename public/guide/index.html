@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>使用說明 · 點點板 DotBoard</title>
+<meta name="description" content="點點板 DotBoard 圖文使用說明：老師與學生的使用步驟、功能特色、課堂互動工具、課後匯出與使用技術。">
+<meta name="author" content="點點板">
+<meta name="theme-color" content="#4f46e5">
+<meta property="og:title" content="點點板 DotBoard 使用說明">
+<meta property="og:description" content="老師三步驟開板、學生免註冊加入；快問快答、觀摩互評、舉手、計分板、課後匯出。">
+<meta property="og:image" content="https://your-site.example/guide/img/board-v3.webp">
+<link rel="icon" href="/icons/favicon-v1.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-v1.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<script>try{var k=(localStorage.getItem('db_skin')||'violet');if(k&&k!=='violet')document.documentElement.dataset.skin=k;}catch(e){}</script>
+<style>
+:root{--accent:#4f46e5;--accent-3:#9333ea;--accent-2:#db2777;--accent-rgb:79 70 229;--soft:#eef2ff;--soft2:#fdf2f8;--ink:#4338ca;
+  --text:#1e1b4b;--text-2:#475569;--muted:#64748b;--line:#e2e8f0;--bg:#f7f7fc;--panel:#fff;
+  --grad:linear-gradient(135deg,var(--accent),var(--accent-3) 55%,var(--accent-2));
+  --font:system-ui,-apple-system,"Segoe UI","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+html[data-skin="ocean"]{--accent:#1d4ed8;--accent-3:#2563eb;--accent-2:#0ea5e9;--accent-rgb:29 78 216;--soft:#eff6ff;--soft2:#f0f9ff;--ink:#1e3a8a;--bg:#f2f6fc;--text:#0f1f3d}
+html[data-skin="sunset"]{--accent:#c2410c;--accent-3:#ea580c;--accent-2:#f59e0b;--accent-rgb:194 65 12;--soft:#fff7ed;--soft2:#fffbeb;--ink:#7c2d12;--bg:#fbf7f2;--text:#3a1d0c}
+html[data-skin="sakura"]{--accent:#be185d;--accent-3:#db2777;--accent-2:#f472b6;--accent-rgb:190 24 93;--soft:#fdf2f8;--soft2:#fdf2f8;--ink:#831843;--bg:#fcf5f8;--text:#3b0d26}
+html[data-skin="berry"]{--accent:#b91c1c;--accent-3:#dc2626;--accent-2:#f97316;--accent-rgb:185 28 28;--soft:#fef2f2;--soft2:#fff7ed;--ink:#7f1d1d;--bg:#fbf5f4;--text:#3b0f0f}
+html[data-skin="forest"]{--accent:#166534;--accent-3:#15803d;--accent-2:#65a30d;--accent-rgb:22 101 52;--soft:#f0fdf4;--soft2:#f7fee7;--ink:#14532d;--bg:#f3f8f4;--text:#0d2a18}
+html[data-skin="ink"]{--accent:#1f2937;--accent-3:#374151;--accent-2:#6b7280;--accent-rgb:31 41 55;--soft:#f3f4f6;--soft2:#f9fafb;--ink:#111827;--bg:#f4f4f3;--text:#111827}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:var(--font);color:var(--text);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--accent)}
+button,nav,header,.chip,.step-num,.feat-ico,.tech-card,.badge,.toc a{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* 頂列 */
+.top{position:sticky;top:0;z-index:20;background:rgb(255 255 255 / .85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;color:var(--text);text-decoration:none}
+.logo img{width:34px;height:34px;border-radius:10px}
+.logo .motion-logo{width:52px;height:52px;border-radius:50%;object-fit:cover;background:#faf1e6;box-shadow:0 0 0 1px rgb(36 55 68 / .1);flex:0 0 auto}
+.logo small{color:var(--muted);font-weight:600;font-size:13px}
+.top .sp{flex:1}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 6px 18px rgb(var(--accent-rgb) / .3)}
+.btn:hover{filter:brightness(1.05)}
+/* 主視覺 */
+.hero{padding:54px 0 30px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-40% -10% auto auto;width:620px;height:620px;background:radial-gradient(circle,rgb(var(--accent-rgb) / .14),transparent 65%);z-index:-1}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.kicker{display:inline-block;background:var(--soft);color:var(--ink);font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;letter-spacing:.05em}
+h1{font-size:clamp(30px,4.6vw,50px);line-height:1.2;margin:14px 0}
+h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;color:var(--text-2);margin:0 0 22px}
+.hero-btns{display:flex;gap:10px;flex-wrap:wrap}
+.hero-art img{border-radius:26px;box-shadow:0 30px 60px -22px rgb(var(--accent-rgb) / .4)}
+.stats{display:flex;gap:22px;margin-top:26px;flex-wrap:wrap}
+.stats div{font-size:13px;color:var(--text-2)}
+.stats b{display:block;font-size:24px;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 目錄 */
+.toc{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 0}
+.toc a{text-decoration:none;background:#fff;border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:700;color:var(--text-2)}
+.toc a:hover{border-color:var(--accent);color:var(--accent)}
+/* 區塊 */
+section.block{padding:56px 0 20px}
+.sec-head{text-align:center;max-width:720px;margin:0 auto 34px}
+.sec-head h2{font-size:clamp(24px,3.2vw,34px);margin:8px 0}
+.sec-head p{color:var(--text-2);margin:0}
+.role-tabs{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.role{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px}
+.role h3{margin:0 0 6px;font-size:21px;display:flex;align-items:center;gap:10px}
+.role h3 .badge{font-size:12px;background:var(--grad);color:#fff;padding:3px 10px;border-radius:999px}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:38px 1fr;gap:12px}
+.steps .step-num{width:38px;height:38px;border-radius:12px;background:var(--grad);color:#fff !important;font-size:17px !important;font-weight:900;display:grid;place-items:center}
+.steps b{display:block;font-size:16px}
+.steps span{color:var(--text-2);font-size:14.5px}
+.kbd{display:inline-block;font-size:12px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:0 6px;background:#f8fafc;color:var(--text)}
+/* 圖文列 */
+.row{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;margin:0 0 64px}
+.row.rev{grid-template-columns:1.25fr 1fr}
+.row.rev .txt{order:2}
+.row h3{font-size:24px;margin:6px 0 10px}
+.row p{color:var(--text-2);margin:0 0 12px}
+.row ul{margin:0;padding-left:20px;color:var(--text-2)}
+.row ul li{margin:4px 0}
+.row ul b{color:var(--text)}
+.tag{display:inline-block;font-size:12px;font-weight:800;color:var(--ink);background:var(--soft);padding:3px 10px;border-radius:999px}
+.shot{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:0 24px 50px -24px rgb(15 23 42 / .35);cursor:zoom-in;transition:transform .2s}
+.shot:hover{transform:translateY(-3px)}
+.duo{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+.phone{border-radius:28px;border:6px solid #0f172a;overflow:hidden;cursor:zoom-in;box-shadow:0 20px 40px -18px rgb(15 23 42 / .45);background:#0f172a}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+/* 特色格子 */
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+.feat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:20px}
+.feat-ico{width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:23px;margin-bottom:10px}
+.feat h4{margin:0 0 4px;font-size:16.5px}
+.feat p{margin:0;color:var(--text-2);font-size:14px}
+/* 比較表 */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;font-size:14.5px}
+.cmp th,.cmp td{padding:12px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.cmp th{background:var(--soft);color:var(--ink)}
+.cmp tr:last-child td{border-bottom:0}
+.cmp td:last-child{font-weight:600}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* 技術 */
+.arch{background:#0f172a;color:#e2e8f0;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:14px;align-items:center;margin-bottom:26px}
+.arch .node{background:rgb(255 255 255 / .06);border:1px solid rgb(255 255 255 / .14);border-radius:16px;padding:16px;text-align:center}
+.arch .node b{display:block;color:#fff;font-size:15.5px;margin:4px 0}
+.arch .node small{color:#94a3b8;font-size:12.5px;line-height:1.6;display:block}
+.arch .node .em{font-size:26px}
+.arch .arrow{color:#94a3b8;font-size:13px;text-align:center;line-height:1.4}
+.arch .arrow i{display:block;font-style:normal;font-size:22px;color:var(--accent-2)}
+.tech-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.tech-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px}
+.tech-card b{display:flex;align-items:center;gap:8px;font-size:15.5px}
+.tech-card p{margin:6px 0 0;font-size:13.5px;color:var(--text-2)}
+/* FAQ */
+details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:800;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"＋";color:var(--accent)}
+details[open] summary:after{content:"－"}
+details p{margin:10px 0 0;color:var(--text-2)}
+/* 頁尾 */
+.cta{margin:60px 0 0;background:var(--grad);border-radius:28px;color:#fff;padding:40px;text-align:center}
+.cta h2{margin:0 0 8px;font-size:28px}
+.cta p{margin:0 0 20px;opacity:.92}
+.cta .btn{background:#fff;color:var(--ink);border:0}
+footer{text-align:center;padding:40px 20px 50px;color:var(--muted);font-size:13px;display:grid;gap:6px}
+footer a{color:var(--accent);text-decoration:none;font-weight:600}
+
+/* 頁尾個人標籤 */
+.site-footer { text-align: center; padding: 6px 16px 4px; color: #94a3b8; font-size: 13px; line-height: 1.6; }
+.site-badge { display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 2px solid #c7d2fe; color: var(--ink); font-weight: 900; font-size: 14.5px; letter-spacing: .02em; padding: 6px 16px; border-radius: 999px; box-shadow: 0 3px 0 #c7d2fe; margin-bottom: 9px; cursor: default; transition: transform .2s ease, box-shadow .2s ease; -webkit-user-select: none; user-select: none; }
+.site-badge:hover { transform: translateY(-2px); box-shadow: 0 5px 0 #c7d2fe, 0 10px 20px rgb(var(--accent-rgb) / .15); }
+.bear-wave { display: inline-block; font-size: 17px; transform-origin: 70% 70%; }
+.site-badge:hover .bear-wave { animation: bearWave .7s ease-in-out infinite; }
+@keyframes bearWave { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
+.site-copyright { display: flex; justify-content: center; align-items: center; gap: 7px; flex-wrap: wrap; font-size: 12.5px; color: #475569; }
+@media (max-width: 650px) { .site-copyright { flex-direction: column; gap: 2px; } .site-sep { display: none; } }
+.cmp-note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.gi{width:1.15em;height:1.15em;vertical-align:-.2em;flex:none;display:inline-block}
+.feat-ico .gi{width:26px;height:26px;color:var(--accent)}
+.arch .em .gi,.em .gi{width:34px;height:34px;color:var(--accent)}
+h3 .gi,b .gi,li .gi{color:var(--accent);margin-right:4px}
+.kicker .gi{margin-right:4px}
+/* 滑鼠特效 */
+.feat,.tech-card,.role,details{transition:transform .2s,box-shadow .2s,border-color .2s}
+.feat:hover,.tech-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px rgb(var(--accent-rgb) / .35);border-color:rgb(var(--accent-rgb) / .35)}
+.feat:hover .feat-ico{transform:scale(1.08) rotate(-4deg)}
+.feat-ico{transition:transform .2s}
+.role:hover{box-shadow:0 14px 34px -18px rgb(var(--accent-rgb) / .35)}
+details:hover{border-color:rgb(var(--accent-rgb) / .35)}
+.toc a,.btn{transition:transform .15s,border-color .15s,color .15s,filter .15s}
+.toc a:hover,.btn:hover{transform:translateY(-1px)}
+.phone{transition:transform .2s}.phone:hover{transform:translateY(-3px)}
+.to-top{transition:transform .15s}.to-top:hover{transform:translateY(-3px)}
+footer a:hover{text-decoration:underline}
+/* 放大檢視 */
+dialog.lb{border:0;padding:0;background:transparent;max-width:min(1400px,96vw);max-height:94vh}
+dialog.lb::backdrop{background:rgb(15 23 42 / .82);backdrop-filter:blur(4px)}
+dialog.lb .lb-inner{padding:8px}
+dialog.lb img{max-height:88vh;width:auto;margin:0 auto;border-radius:14px}
+dialog.lb p{color:#fff;text-align:center;margin:8px 0 0;font-weight:700}
+dialog.lb .x{position:fixed;top:14px;right:18px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:20px;cursor:pointer}
+/* 手機版 */
+@media (max-width:860px){
+  .hero .wrap,.row,.row.rev,.role-tabs,.duo{grid-template-columns:1fr}
+  .row.rev .txt{order:0}
+  .row{gap:20px;margin-bottom:46px}
+  .arch{grid-template-columns:1fr}
+  .arch .arrow i{transform:rotate(90deg)}
+  .hero{padding-top:30px}
+}
+@media (max-width:560px){
+  .top .hide-sm{display:none}
+  .phones{grid-template-columns:repeat(3,1fr);gap:8px}
+  .phone{border-width:4px;border-radius:18px}
+  .cta{padding:28px 20px}
+  .role{padding:20px}
+}
+/* 回到頂端 */
+.to-top{position:fixed;right:22px;bottom:24px;z-index:30;width:50px;height:50px;border-radius:50%;border:0;background:var(--grad);color:#fff;box-shadow:0 10px 24px rgb(var(--accent-rgb) / .35);display:grid;place-items:center;cursor:pointer}
+.to-top[hidden]{display:none}
+@media print{.top,.toc,.cta{display:none}.shot,.phone{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><img src="/icons/icon-192-v1.png" alt="">點點板 <small>使用說明</small></a>
+    <div class="sp"></div>
+    <a class="btn hide-sm" href="#steps">使用步驟</a>
+    <a class="btn hide-sm" href="#tech">運用技術</a>
+    <a class="btn primary" href="/">開始使用 →</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16" /> <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg> 點點板 DotBoard 使用說明</span>
+      <h1>大家的想法，<br><span class="g">一起貼上來。</span></h1>
+      <p class="lead">為課堂設計的即時互動白板。老師用 Google 帳號開板，學生掃 QR Code、輸入名字就能參加；發想、作答、互評、課後匯出，一個看板全部搞定。</p>
+      <div class="hero-btns">
+        <a class="btn primary" href="/">馬上開一個看板</a>
+        <a class="btn" href="#features">看看有哪些功能</a>
+      </div>
+      <div class="stats">
+        <div><b>8 種</b>版面格式</div>
+        <div><b>10 個</b>課堂範本</div>
+        <div><b>15+</b>課堂小工具</div>
+        <div><b>0</b>學生註冊</div>
+      </div>
+      <nav class="toc" aria-label="目錄">
+        <a href="#steps">① 使用步驟</a><a href="#features">② 功能特色</a><a href="#classroom">③ 課堂互動</a><a href="#export">④ 課後匯出</a><a href="#tech">⑤ 運用技術</a><a href="#faq">⑥ 常見問題</a>
+      </nav>
+    </div>
+    <div class="hero-art"><img src="/img/hero-v1.webp" alt="老師和學生在互動白板前分享想法" width="1200" height="800"></div>
+  </div>
+</section>
+
+<!-- ① 使用步驟 -->
+<section class="block" id="steps">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">① 使用步驟</span><h2>老師三步驟開板，學生三步驟加入</h2><p>不用安裝 App，電腦、平板、手機的瀏覽器都能用，也可以「加入主畫面」當 App 開。</p></div>
+    <div class="role-tabs">
+      <div class="role">
+        <h3><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h20" /> <path d="M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3" /> <path d="m7 21 5-5 5 5" /></svg> 老師 <span class="badge">需要 Google 帳號</span></h3>
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><b>用 Google 帳號登入</b><span>首頁右上角按「老師登入」。第一次使用請先請網站管理者把你的 Gmail（或整個學校網域）加進老師白名單。</span></div></li>
+          <li><span class="step-num">2</span><div><b>選範本建立看板</b><span>從 10 個課堂範本（腦力激盪、KWL、出口票、投票、時間軸、地圖…）挑一個，或從空白開始。版面之後隨時可以換。</span></div></li>
+          <li><span class="step-num">3</span><div><b>分享給學生</b><span>按上方「<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></svg> 分享」，把 QR Code 投影出來或複製連結貼到班級群組。看板會自動存在「我的看板」，換電腦登入也找得到。</span></div></li>
+        </ol>
+      </div>
+      <div class="role">
+        <h3><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z" /> <path d="M22 10v6" /> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5" /></svg> 學生 <span class="badge">免註冊</span></h3>
+        <ol class="steps">
+          <li><span class="step-num">1</span><div><b>掃 QR Code 或輸入代碼</b><span>用手機相機掃老師的 QR Code，或在首頁輸入 8 碼看板代碼。</span></div></li>
+          <li><span class="step-num">2</span><div><b>輸入名字</b><span>寫上自己的名字或座號就能進入（老師也可以設定成必須用學校 Google 帳號登入）。</span></div></li>
+          <li><span class="step-num">3</span><div><b>按右下角「＋」發文</b><span>可以打字、拍照、上傳檔案、錄音、錄影、手繪、貼連結或 YouTube。大家的貼文會即時出現在每個人的畫面上。</span></div></li>
+        </ol>
+      </div>
+    </div>
+
+    <div style="height:56px"></div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">首頁</span>
+        <h3>登入後，看板都在「我的看板」</h3>
+        <p>首頁上方是建立新看板的範本，下方是你的所有看板，可以搜尋、封存、刪除（刪除後 30 天內可以在「已刪除」分頁自己復原，30 天後連同檔案永久清除；刪除前可以先下載學生作品）。看板快到保存期限時，首頁上方會提醒你，也能直接下載作品。</p>
+        <ul>
+          <li><b>我的看板／已封存／已刪除／最近參加</b>四個分頁</li>
+          <li>看板選單 <span class="kbd">⋯</span> 可以封存、刪除或認領舊看板</li>
+          <li>右上角 <svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg> 可以換網站配色</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/home-v3.webp" alt="點點板首頁：主視覺、範本與我的看板" loading="lazy" width="1400" height="875">
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">看板</span>
+        <h3>貼文像便利貼，即時同步給全班</h3>
+        <p>這是「欄位」版面，每一欄是一個分區。學生發的貼文會依照老師設定的順序排好，按讚、星等、留言也都即時更新。</p>
+        <ul>
+          <li>上方工具列：<b>搜尋、篩選、分享、播放、舉手、課堂工具、設定、更多</b></li>
+          <li>拖曳卡片可以換位置、換分區</li>
+          <li>右下角紫色 <b>＋</b> 新增貼文，鍵盤按 <span class="kbd">N</span> 也可以</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/board-v3.webp" alt="看板畫面：四個分區的便利貼與學生的手繪作品" loading="lazy" width="1400" height="875">
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">發文</span>
+        <h3>一個編輯器，什麼都能貼</h3>
+        <p>標題、內文（支援粗體、清單、連結）、顏色，再加上各種附件：</p>
+        <ul>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z" /> <circle cx="12" cy="13" r="3" /></svg> 上傳／拍照（自動壓縮，上傳快）、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551" /></svg> 檔案（10 MB 內）</li>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19v3" /> <path d="M19 10v2a7 7 0 0 1-14 0v-2" /> <rect x="9" y="2" width="6" height="13" rx="3" /></svg> 錄音、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></svg> 錄影、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2" /> <line x1="8" x2="16" y1="21" y2="21" /> <line x1="12" x2="12" y1="17" y2="21" /></svg> 螢幕錄影（最長 2 分鐘）</li>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z" /> <path d="m15 5 4 4" /></svg> 手繪、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></svg> 連結預覽、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg> YouTube、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16" /> <path d="M18 17V9" /> <path d="M13 17V5" /> <path d="M8 17v-3" /></svg> 投票、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" /> <path d="m16 9-5.5 5.5L8 12" /></svg> 清單、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg> 地點</li>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg> 找圖片：直接搜尋可自由使用的 CC 授權圖片，自動附上作者</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/composer-v3.webp" alt="新增貼文的編輯器與各種附件按鈕" loading="lazy" width="1400" height="875">
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">分享</span>
+        <h3>QR Code、分組連結、繳交連結</h3>
+        <p>「<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m11 6 1.5-1.5a5 5 0 0 1 8.415 3.51A5 5 0 0 1 19.5 11.5L18 13" /> <path d="m13 18-1.5 1.5a5 5 0 0 1-8.415-3.51A5 5 0 0 1 4.5 12.5L6 11" /> <path d="m9 15 6-6" /></svg> 分享」裡有看板連結、可放大投影的 QR Code、嵌入碼，還有兩種課堂好用的特殊連結：</p>
+        <ul>
+          <li><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg> 分組連結</b>：每個分區一條連結，學生只看到自己那一組</li>
+          <li><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg> 繳交連結</b>：學生只看得到自己的貼文，適合交作業、寫考卷</li>
+          <li><b>管理連結</b>：不用登入也能在其他裝置管理（請小心保管）</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/share-v3.webp" alt="分享視窗：連結、QR Code 與分組、繳交連結" loading="lazy" width="1400" height="875">
+    </div>
+  </div>
+</section>
+
+<!-- ② 功能特色 -->
+<section class="block" id="features">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">② 功能特色</span><h2>常用功能都有，課堂需要的更多</h2><p>除了完整的白板功能，點點板把老師上課最常用的工具都放進來，不必再開好幾個網站。</p></div>
+    <div class="feat-grid">
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1" /> <rect width="7" height="5" x="14" y="3" rx="1" /> <rect width="7" height="9" x="14" y="12" rx="1" /> <rect width="7" height="5" x="3" y="16" rx="1" /></svg></div><h4>8 種版面隨時切換</h4><p>牆面、網格、串流、欄位、自由畫布（可拉連線）、時間軸、地圖、表格，切換後內容不會亂。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></div><h4>即時同步</h4><p>發文、按讚、留言、拖曳一瞬間就出現在全班的畫面，還看得到誰在線上。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></div><h4>課堂管理</h4><p>貼文審核、髒話過濾、隱藏作答（揭曉前互相看不到）、凍結看板、匿名發文。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="16" r="1" /> <rect x="3" y="10" width="18" height="12" rx="2" /> <path d="M7 10V7a5 5 0 0 1 10 0v3" /></svg></div><h4>權限與安全</h4><p>密碼保護、可看／可留言／可發文三種權限、限定 Google 登入或限定學校網域。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v8" /> <path d="M20 8v11a2 2 0 0 1-2 2h-2" /> <path d="M4 8v11a2 2 0 0 0 2 2h2" /> <path d="m9 16 3-3 3 3" /> <rect x="2" y="3" width="20" height="5" rx="1" /></svg></div><h4>誤刪救得回來</h4><p>資源回收筒隨時還原，還有復原／重做（<span class="kbd">Ctrl+Z</span>）。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg></div><h4>共同管理者</h4><p>在設定裡加入同事的 Gmail，一起管理同一個看板，適合協同教學。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z" /></svg></div><h4>播放模式</h4><p>把貼文一張一張放大播放，適合發表、分享成果。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg></div><h4>網站風格切換</h4><p>紫羅蘭、海洋藍、夕陽橘、櫻花粉、番茄紅、森林綠、墨色簡約，七種配色隨心換。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg></div><h4>看板封面橫幅</h4><p>老師可以上傳一張圖片當看板封面，顯示在看板上方，也會變成首頁看板卡片的縮圖，一眼找到要上的課。</p></div>
+      <div class="feat"><div class="feat-ico"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2" ry="2" /> <path d="M12 18h.01" /></svg></div><h4>手機平板都好用</h4><p>響應式設計，可加入主畫面當 App；有新版本時會提示重新整理。</p></div>
+    </div>
+
+    <div style="height:56px"></div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">網站風格</span>
+        <h3>不想天天看紫色？換一個風格</h3>
+        <p>首頁右上角或看板「更多」選單裡的 <b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg> 網站風格</b>，可以換成你喜歡的配色。設定會記在這台裝置上，不影響別人。</p>
+        <ul><li>按鈕、標籤、進度條、圖表都會跟著換色</li><li>看板本身的桌布另外在「設定 → 外觀」調整</li></ul>
+      </div>
+      <img class="shot" src="/guide/img/skin-v3.webp" alt="網站風格選擇視窗，七種配色" loading="lazy" width="1400" height="875">
+    </div>
+    <div class="duo" style="margin:-30px 0 64px">
+      <figure style="margin:0"><img class="shot" src="/guide/img/home-sunset-v3.webp" alt="夕陽橘風格的首頁" loading="lazy" width="1400" height="875"><figcaption class="cap">夕陽橘風格</figcaption></figure>
+      <figure style="margin:0"><img class="shot" src="/guide/img/board-ocean-v3.webp" alt="海洋藍風格的首頁的看板" loading="lazy" width="1400" height="875"><figcaption class="cap">海洋藍風格的首頁</figcaption></figure>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">看板設定</span>
+        <h3>一頁設定好所有細節</h3>
+        <p>老師在看板右上角的 <b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915" /> <circle cx="12" cy="12" r="3" /></svg> 設定</b> 調整：</p>
+        <ul>
+          <li><b>基本</b>：標題、說明、圖示、版面、排序</li>
+          <li><b>外觀</b>：桌布、字型、卡片大小</li>
+          <li><b>互動</b>：按讚／投票／星等／打分數、投票預算</li>
+          <li><b>權限與安全</b>：密碼、審核、需要 Google 登入、限定網域、學生舉手</li>
+          <li><b>帳號與協作</b>：擁有者、共同管理者、保存期限（例如「這學期結束」，到期自動刪除）、封存或刪除</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/settings-v3.webp" alt="看板設定視窗" loading="lazy" width="1400" height="875">
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">管理後台</span>
+        <h3>管理者開通老師白名單</h3>
+        <p>網站管理者在 <b>/admin</b> 管理誰可以當老師：</p>
+        <ul>
+          <li>一次貼上多個 Gmail，或輸入 <b>@學校網域</b> 讓全校老師都能用</li>
+          <li>移出白名單立即生效</li>
+          <li>查看所有使用者與看板，救回被刪除的看板、轉移擁有者，或立即清除某個看板的所有資料</li>
+          <li>每個看板都會顯示用了多少空間（網站內／雲端硬碟），可按「佔用空間」排序，找出最佔空間的看板</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/admin-v3.webp" alt="管理後台：統計、老師白名單與使用者" loading="lazy" width="1400" height="875">
+    </div>
+  </div>
+</section>
+
+<!-- ③ 課堂互動 -->
+<section class="block" id="classroom">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">③ 課堂互動</span><h2>上課要用的工具，都在「<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 12v4" /> <path d="M16 6V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2" /> <path d="M17 6a2 2 0 0 1 1.414.586l3 3A2 2 0 0 1 22 11v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 .586-1.414l3-3A2 2 0 0 1 7 6z" /> <path d="M2 14h20" /> <path d="M8 12v4" /></svg> 課堂工具」</h2><p>互動類工具會同步到每位學生的畫面；小工具則在老師的電腦上使用，適合投影。</p></div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">工具選單</span>
+        <h3>兩類工具，一個選單</h3>
+        <ul>
+          <li><b>互動</b>：快問快答、觀摩互評、請看前面、舉手名單、團隊計分板</li>
+          <li><b>小工具</b>：倒數計時器、隨機分組、名字輪盤、隨機抽貼文、噪音計、文字雲、統計排行、播放模式</li>
+          <li>最下方還有 <b>隱藏作答／揭曉</b>；貼文的 <span class="kbd">⋯</span> 選單還有 <b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 13v1" /> <path d="M17 2a1 1 0 0 1 1 1v4a3 3 0 0 1-.6 1.8l-.6.8A4 4 0 0 0 16 12v8a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2v-8a4 4 0 0 0-.8-2.4l-.6-.8A3 3 0 0 1 6 7V3a1 1 0 0 1 1-1z" /> <path d="M6 6h12" /></svg> 聚光燈</b>（全班放大同一則）</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/tools-v3.webp" alt="課堂工具選單" loading="lazy" width="1400" height="875">
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">快問快答</span>
+        <h3>出一題，全班馬上作答</h3>
+        <p>題型有<b>選擇題、是非題、1–5 分評分、簡答</b>。可以設定正確答案，學生答題時看不到答案；老師按「公布」才一起揭曉。</p>
+        <ul>
+          <li>老師即時看到每個選項的人數與百分比</li>
+          <li>「放大顯示」適合投影討論</li>
+          <li>每一題的作答紀錄都會出現在課後 Excel</li>
+        </ul>
+      </div>
+      <div class="duo">
+        <img class="shot" src="/guide/img/quiz-teacher-v3.webp" alt="老師畫面：快問快答即時統計" loading="lazy" width="1400" height="875">
+        <img class="phone" src="/guide/img/quiz-student-v3.webp" alt="學生手機畫面：作答中" loading="lazy" width="560" height="1212">
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">公布答案＆計分板</span>
+        <h3>揭曉答案，替各隊加分</h3>
+        <p>公布後學生畫面會標出正確答案。搭配 <b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14.66V17a1 1 0 0 1-1 1 2 2 0 0 0-2 2v2" /> <path d="M14 14.66V17a1 1 0 0 0 1 1 2 2 0 0 1 2 2v2" /> <path d="M17.916 10H19.5A2.5 2.5 0 0 0 22 7.5V5a1 1 0 0 0-1-1h-3" /> <path d="M4 22h16" /> <path d="M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z" /> <path d="M6.084 10H4.5A2.5 2.5 0 0 1 2 7.5V5a1 1 0 0 1 1-1h3" /></svg> 團隊計分板</b>（最多 12 隊），按 +1、+5 就能幫各隊加分，領先的隊伍會戴上皇冠。</p>
+        <ul><li>計分板可以設定只有老師看得到</li><li>分組結果可以一鍵變成計分板隊伍</li></ul>
+      </div>
+      <img class="shot" src="/guide/img/scoreboard-v3.webp" alt="團隊計分板" loading="lazy" width="1400" height="875">
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">觀摩互評</span>
+        <h3>同學互相欣賞、給回饋</h3>
+        <p>老師設定 1–5 個評分向度（例如「內容正確、畫面清楚、有創意」）和每人要評幾份，系統會<b>平均分配作品、不會分到自己的</b>。</p>
+        <ul>
+          <li>學生畫面出現「互評任務 0/2」，點開就能給星星、寫回饋</li>
+          <li>可設定匿名；老師永遠看得到是誰評的</li>
+          <li>老師看得到每個人的完成進度，決定何時公布平均分數</li>
+        </ul>
+      </div>
+      <div class="phones">
+        <figure style="margin:0"><img class="phone" src="/guide/img/review-pill-v3.webp" alt="學生畫面：互評任務提示" loading="lazy" width="560" height="1212"><figcaption class="cap">收到互評任務</figcaption></figure>
+        <figure style="margin:0"><img class="phone" src="/guide/img/review-form-v3.webp" alt="學生畫面：互評表單" loading="lazy" width="560" height="1212"><figcaption class="cap">給星星、寫回饋</figcaption></figure>
+        <figure style="margin:0"><img class="phone" src="/guide/img/attention-v3.webp" alt="學生畫面：請看前面鎖定" loading="lazy" width="560" height="1212"><figcaption class="cap">請看前面（鎖定）</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">請看前面＆舉手</span>
+        <h3>一鍵收心，有問題就舉手</h3>
+        <ul>
+          <li><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0" /> <circle cx="12" cy="12" r="3" /></svg> 請看前面</b>：所有學生畫面鎖定並顯示你的訊息，再按一次解除</li>
+          <li><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2" /> <path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2" /> <path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8" /> <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15" /></svg> 舉手</b>：學生按舉手會依序排隊，老師在「舉手名單」按「請發言」，學生的手就會放下</li>
+          <li>不需要時可以在設定或工具選單「關閉學生舉手」</li>
+        </ul>
+      </div>
+      <img class="phone" style="max-width:300px;margin:0 auto" src="/guide/img/student-mobile-v3.webp" alt="學生手機看板畫面" loading="lazy" width="560" height="1212">
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">名字輪盤＆隨機分組</span>
+        <h3>公平抽人、快速分組</h3>
+        <p>名單可以從「線上的人」「發過文的人」一鍵帶入，也能自己貼上全班名單。</p>
+        <ul>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2" /> <path d="M12 2v4" /> <path d="m6.8 15-3.5 2" /> <path d="m20.7 7-3.5 2" /> <path d="M6.8 9 3.3 7" /> <path d="m20.7 17-3.5-2" /> <path d="m9 22 3-8 3 8" /> <path d="M8 22h8" /> <path d="M18 18.7a9 9 0 1 0-12 0" /></svg> <b>名字輪盤</b>：轉出來的人可以自動移出名單，不會重複抽到</li>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /> <path d="M16 3.128a4 4 0 0 1 0 7.744" /> <path d="M22 21v-2a4 4 0 0 0-3-3.87" /> <circle cx="9" cy="7" r="4" /></svg> <b>隨機分組</b>：依組數或每組人數分，結果可以發布成貼文或變成計分板</li>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></svg> 倒數計時器、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z" /> <path d="M16 9a5 5 0 0 1 0 6" /> <path d="M19.364 18.364a9 9 0 0 0 0-12.728" /></svg> 噪音計、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9" /></svg> 文字雲也在同一個選單</li>
+        </ul>
+      </div>
+      <div class="duo" style="grid-template-columns:1fr 1fr">
+        <img class="shot" src="/guide/img/wheel-v3.webp" alt="名字輪盤" loading="lazy" width="1400" height="875">
+        <img class="shot" src="/guide/img/groups-v3.webp" alt="隨機分組" loading="lazy" width="1400" height="875">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ④ 課後匯出 -->
+<section class="block" id="export">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">④ 課後匯出</span><h2>下課後，資料一鍵帶走</h2><p>都在看板右上角「⋯ 更多」選單裡。</p></div>
+
+    <div class="row">
+      <div class="txt">
+        <span class="tag">更多選單</span>
+        <h3>五種匯出方式</h3>
+        <ul>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></svg> <b>課後匯出 Excel</b>：總覽、學生參與度、貼文、留言、快問快答、觀摩互評，一個檔案六張工作表</li>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /></svg> <b>匯出學生作品</b>：學生貼的圖片打包下載或做成 PDF</li>
+          <li>⬇ <b>CSV</b>、<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg> <b>列印／存成 PDF</b>（整個看板）</li>
+          <li><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z" /> <path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7" /> <path d="M7 3v4a1 1 0 0 0 1 1h7" /></svg> <b>完整備份（JSON）</b>，可以匯入成新看板；⎘ 複製成新看板</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/more-menu-v3.webp" alt="更多選單中的匯出功能" loading="lazy" width="1400" height="875">
+    </div>
+
+    <div class="row rev">
+      <div class="txt">
+        <span class="tag">學生作品匯出</span>
+        <h3>圖片一鍵下載，或排成作品集 PDF</h3>
+        <ul>
+          <li><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg> 下載 ZIP</b>：每張圖一個檔，依分區分資料夾，檔名是「序號_作者_標題」，另附作品清單</li>
+          <li><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" /> <path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6" /> <rect x="6" y="14" width="12" height="8" rx="1" /></svg> 作品牆 PDF</b>：一頁排三張，適合張貼、展示</li>
+          <li><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg> 作品集 PDF</b>：一頁一張大圖，適合存檔、評分</li>
+          <li>可勾選連同影片、錄音、檔案一起打包；會依照目前的搜尋、篩選、分組連結範圍匯出</li>
+        </ul>
+      </div>
+      <img class="shot" src="/guide/img/export-media-v3.webp" alt="匯出學生作品視窗" loading="lazy" width="1400" height="875">
+    </div>
+    <img class="shot" src="/guide/img/gallery-v3.webp" alt="作品牆 PDF 版面預覽" loading="lazy" width="1400" height="1018" style="max-width:min(820px,100%);margin:-20px auto 0">
+    <p class="cap">作品牆 PDF：開啟列印視窗後選「另存為 PDF」即可</p>
+
+    <div style="height:40px"></div>
+    <div class="sec-head"><h2 style="font-size:24px">和 Padlet 比一比</h2></div>
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead><tr><th>項目</th><th>Padlet 免費版</th><th>點點板</th></tr></thead>
+        <tbody>
+          <tr><td>看板數量</td><td>3 個（Sandbox 白板也算在內），要更多需付費</td><td>老師帳號不限數量</td></tr>
+          <tr><td>單一檔案上傳</td><td>20 MB</td><td>10 MB；連接 Google 雲端硬碟後 50 MB</td></tr>
+          <tr><td>學生加入</td><td>免登入；限定學校帳號需學校版</td><td>免登入；老師可設定限定學校網域帳號</td></tr>
+          <tr><td>投票、讚、星等</td><td>有（投票貼文、讚／投票／星等／分數反應）</td><td>有（投票貼文；讚／投票／星等／分數反應）</td></tr>
+          <tr><td>快問快答、舉手、請看前面、計分板</td><td>沒有這類全班同步的課堂工具</td><td>內建，全班畫面同步</td></tr>
+          <tr><td>名字輪盤、分組、噪音計、計時器</td><td>沒有內建，需另外開其他工具</td><td>內建在「課堂工具」</td></tr>
+          <tr><td>觀摩互評</td><td>可開星等、留言，但不會自動分配互評對象</td><td>自動分配、匿名互評、星等＋文字回饋，老師決定何時公布</td></tr>
+          <tr><td>課後匯出</td><td>PDF、圖片、CSV、Excel；附件可打包下載 ZIP</td><td>Excel 六張工作表（總覽、學生參與、貼文、留言、快問快答、觀摩互評）、作品 ZIP、作品牆／作品集 PDF</td></tr>
+          <tr><td>誤刪救回</td><td>刪除的看板 30 天內可從垃圾桶還原</td><td>看板與貼文都可從回收筒還原，編輯可復原／重做</td></tr>
+          <tr><td>AI 功能、LMS 成績回傳</td><td>有（部分需付費方案）</td><td>目前沒有</td></tr>
+          <tr><td>介面配色</td><td>淺色／深色</td><td>七種風格配色</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmp-note">Padlet 資料依 Padlet 官方價目頁與說明中心整理（2026 年 12 月），之後可能隨官方調整而改變。</p>
+  </div>
+</section>
+
+<!-- ⑤ 運用技術 -->
+<section class="block" id="tech">
+  <div class="wrap">
+    <div class="sec-head"><span class="tag">⑤ 運用技術</span><h2>輕量、即時、放在全球邊緣網路上</h2><p>不需要自己架伺服器，也不需要資料庫主機，全部跑在 Cloudflare 的免費額度裡。</p></div>
+    <div class="arch">
+      <div class="node"><div class="em"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14v4" /> <path d="M18 5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h7" /> <path d="M7 18h4" /> <rect x="15" y="9" width="7" height="12" rx="2" /></svg></div><b>瀏覽器（PWA）</b><small>原生 JavaScript 模組<br>Service Worker 離線快取<br>WebSocket 即時連線</small></div>
+      <div class="arrow"><i>⇄</i>HTTPS<br>WebSocket</div>
+      <div class="node"><div class="em"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg></div><b>Cloudflare Worker</b><small>路由、Google 登入驗證<br>權限檢查、連結預覽<br>靜態網頁派送</small></div>
+      <div class="arrow"><i>⇄</i>內部呼叫</div>
+      <div class="node"><div class="em"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3" /> <path d="M3 5v14a9 3 0 0 0 18 0V5" /> <path d="M3 12a9 3 0 0 0 18 0" /></svg></div><b>Durable Objects＋SQLite</b><small>每個看板一個房間<br>貼文、作答、互評、附件<br>帳號與白名單目錄</small></div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.914 4a1.5 1.5 0 0 0-2.474-1.561l-9 9A1.5 1.5 0 0 0 5.5 14h4.002a.5.5 0 0 1 .471.666L8.086 20a1.5 1.5 0 0 0 2.475 1.56l9-9A1.5 1.5 0 0 0 18.5 10h-3.997a.5.5 0 0 1-.472-.667z" /></svg> Cloudflare Workers</b><p>程式部署在全球數百個機房，學生在哪裡連線都很快，平常沒人使用時不佔資源。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" /> <path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" /></svg> Durable Objects（SQLite）</b><p>每個看板是一個獨立的「房間」，資料存在內建 SQLite，同一看板的所有人連到同一個房間，保證順序一致。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v-5" /> <path d="M15 8V2" /> <path d="M17 8a1 1 0 0 1 1 1v4a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1z" /> <path d="M9 8V2" /></svg> WebSocket 休眠 API</b><p>全班同時連線也不怕，沒人說話時連線會「休眠」，省資源又不斷線；斷線會自動重連。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" /> <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" /></svg> Google Identity Services</b><p>老師用 Google 帳號登入，伺服器驗證 Google 簽章；登入狀態存在安全的 HttpOnly Cookie。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z" /> <path d="M12 22V12" /> <polyline points="3.29 7 12 12 20.71 7" /> <path d="m7.5 4.27 9 5.15" /></svg> PWA 漸進式網頁 App</b><p>可加入主畫面、離線也能開啟介面；有新版時自動提示更新。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z" /></svg> 原生 ES Modules</b><p>不靠大型框架、免建置，網頁小、載入快，老舊平板也跑得動。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /> <path d="M14 2v5a1 1 0 0 0 1 1h5" /> <path d="M8 13h2" /> <path d="M14 13h2" /> <path d="M8 17h2" /> <path d="M14 17h2" /></svg> 自製 Excel／ZIP 產生器</b><p>直接在瀏覽器裡組出 .xlsx 與 .zip 檔，不必上傳到其他服務，資料不外流。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5" /> <rect x="2" y="6" width="14" height="12" rx="2" /></svg> MediaRecorder＋圖片壓縮</b><p>在瀏覽器裡錄音、錄影、螢幕錄影，上傳前自動壓縮圖片，速度快、省空間。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></svg> Leaflet＋OpenStreetMap</b><p>地圖版面使用開放地圖資料，可以在地圖上釘選貼文。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34" /> <circle cx="11" cy="11" r="8" /></svg> Openverse API</b><p>搜尋可自由使用的 CC 授權圖片，自動附上作者與授權資訊。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z" /> <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" /> <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" /> <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" /> <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" /></svg> AI 插畫＋CSS 變數換膚</b><p>介面插圖由 AI 繪圖模型產生；所有顏色都用 CSS 變數，一鍵切換七種風格。</p></div>
+      <div class="tech-card"><b><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg> 安全設計</b><p>密碼與管理金鑰只存雜湊值、伺服器端權限檢查、髒話過濾、內容審核與網域限制。</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ⑥ 常見問題 -->
+<section class="block" id="faq">
+  <div class="wrap" style="max-width:820px">
+    <div class="sec-head"><span class="tag">⑥ 常見問題</span><h2>常見問題</h2></div>
+    <details><summary>我登入了，為什麼不能建立看板？</summary><p>建立看板需要「老師」權限。請網站管理者到管理後台把你的 Gmail 加進老師白名單，加入後重新整理頁面就能用。</p></details>
+    <details><summary>學生一定要有帳號嗎？</summary><p>不用。學生輸入名字就能參加。如果想確認身分，可在看板設定開啟「需要 Google 登入」或「限定學校網域」。</p></details>
+    <details><summary>學生不小心刪掉貼文怎麼辦？</summary><p>老師在「⋯ 更多 → 資源回收筒」可以把貼文還原。</p></details>
+    <details><summary>可以讓學生看不到別人的答案嗎？</summary><p>可以。在課堂工具選單開啟「隱藏作答」，學生只看得到自己的貼文，老師按「揭曉」後才全部公開；或用「<svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12" /> <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11" /></svg> 繳交連結」讓學生只看到自己的貼文。</p></details>
+    <details><summary>換電腦怎麼繼續管理看板？</summary><p>用同一個 Google 帳號登入，首頁「我的看板」就會出現。也可以在「設定 → 帳號與協作」加入共同管理者。</p></details>
+    <details><summary>怎麼把點點板加到手機主畫面？</summary><p>iPhone／iPad：用 Safari 開啟 → 分享 → 加入主畫面。Android：Chrome 選單 → 安裝應用程式。提醒：iPhone 主畫面圖示不會自動更新，要移除後重新加入（資料不會不見）。</p></details>
+    <details><summary>資料會存多久？安全嗎？</summary><p>看板會一直保存，直到老師刪除或到了老師設定的保存期限；刪除 30 天後連同照片、檔案永久清除。資料存放在 Cloudflare，不販售、不用於廣告。詳細內容請看<a href="/privacy/">隱私權政策</a>。</p></details>
+    <details><summary>老師和學生要連同一個網路（同一個 Wi-Fi）嗎？</summary><p>不用。點點板放在網路上，只要能上網就能用：老師在學校、學生在家用手機 4G，都能進同一個看板並即時同步。要注意兩件事：一定要能上網（斷網時不能貼文）；有些學校的上網過濾會擋新網站，第一次在教室用之前，請先用學生的平板連學校 Wi-Fi 試開一次，被擋的話請資訊組把網站網址加進允許清單。</p></details>
+    <details><summary>除了 Google 帳號，還能用其他方式登入嗎？</summary><p>目前老師與管理者只能用 Google 帳號登入（學校的 Google Workspace 帳號也可以）。學生不需要帳號，輸入名字就能參加。想讓同事一起管理某個看板，可以在「設定 → 帳號與協作」加入共同管理者，或分享看板的「管理連結」（拿到連結的人不用登入也能管理那個看板，請小心保管）。</p></details>
+    <details><summary>怎麼讓其他老師也能用？</summary><p>請網站管理者到管理後台「老師白名單」加入老師的 Email，例如 wang@gmail.com；也可以加整個學校網域，例如 @xxx.edu.tw，那個網域的老師都能用。白名單分「老師」（建立、管理自己的看板）和「管理者」（還能管理白名單、看到全站看板）。把人移出白名單後立刻生效。學生不用加白名單。</p></details>
+    <details><summary>資料存在哪裡？哪些會存到 Google 雲端硬碟？</summary><p>貼文文字、留言、按讚、分組、作答、計分、看板設定，以及老師帳號、白名單，都存在網站的 Cloudflare 空間。學生上傳的照片、錄音、影片、檔案：網站管理者沒有連接 Google 雲端硬碟時，存在 Cloudflare（單檔 10 MB）；連接後會存到「網站管理者」的雲端硬碟，每個看板一個資料夾（單檔 50 MB）。連接前上傳的舊檔案仍留在 Cloudflare。</p></details>
+    <details><summary>其他老師的看板檔案，也會存在管理者的雲端硬碟嗎？</summary><p>會。連接雲端硬碟後，全站所有老師看板裡上傳的檔案都存在網站管理者的雲端硬碟，佔管理者的空間（Google 免費版 15 GB，與 Gmail、相簿共用），管理者看得到這些檔案；其他老師看不到管理者的雲端硬碟，只能透過點點板看自己看板裡的檔案。請不要直接在雲端硬碟刪除看板資料夾，否則看板裡的圖片、影片會壞掉。老師很多時，建議用學校或專用的 Google 帳號連接雲端硬碟，或請其他學校自己架一份。</p></details>
+    <details><summary>刪除的看板還救得回來嗎？什麼時候會真的消失？</summary><p>刪除後 30 天內，老師可以在首頁「已刪除」分頁按「復原」自己救回來（每個看板會標示「幾天後永久清除」），網站管理者也可以在管理後台「所有看板 → 已刪除」復原。滿 30 天後，系統會在半夜自動永久清除：貼文、留言、作答和學生上傳的照片、檔案全部刪除；存在 Google 雲端硬碟的檔案會移到雲端硬碟的垃圾桶（Google 會在 30 天後自動清空）。永久清除後就無法復原。刪除看板的確認視窗裡有「先下載學生作品」按鈕，可以先把作品存成 ZIP 或 PDF。</p></details>
+    <details><summary>可以設定學期結束後自動清除嗎？</summary><p>可以。在看板「設定 → 帳號與協作 → 保存期限」選日期，或按「這學期結束」（1 月 31 日或 7 月 31 日）。到期前 14 天，首頁和看板會提醒你；過了到期日，看板會自動移到「已刪除」，再過 30 天連同檔案永久清除。提醒裡有「下載作品」按鈕，可以先把學生作品存下來。想繼續用的話，把日期延後或按「永久保存」即可；如果已經過期被刪除，在「已刪除」分頁按「復原」，系統會同時取消保存期限，不會隔天又被刪掉。複製出來的看板不會沿用原本的保存期限。</p></details>
+    <details><summary>網站管理者可以馬上清除某個看板嗎？</summary><p>可以。管理後台「所有看板」每一列都有「清除資料」，輸入「清除」兩個字確認後，會立即永久清除那個看板的所有內容與檔案。如果這個看板的圖片被其他看板（例如複製出來的副本）用到，那些檔案會先保留，等副本也刪除後才一起清掉，避免副本的圖片壞掉。</p></details>
+    <details><summary>怎麼知道哪個看板最佔空間？</summary><p>網站管理者到管理後台「所有看板」，每個看板下面會寫用了多少空間（存在網站內的和存在雲端硬碟的分開算），清單最上面有合計。按「排序：佔用空間」就會把最大的排在最前面；超過 100 MB 的會用橘色標示。空間快不夠時，可以請老師先下載作品，再刪除或清除用不到的看板。</p></details>
+    <details><summary>學生上傳了檔案卻沒有貼出去，會一直佔空間嗎？</summary><p>不會。上傳後 24 小時都沒有被任何貼文用到的檔案，系統會自動清掉（雲端硬碟上的移到垃圾桶）。另外每個看板有容量和上傳頻率限制，避免有人惡意灌爆空間；老師也可以在「設定 → 互動」關閉「學生可以上傳檔案」。</p></details>
+    <details><summary>免費額度夠用嗎？</summary><p>使用 Cloudflare 免費方案：資料 5 GB、每天 10 萬次請求（即時互動的訊息也算）。一般學校每天幾個班上課都用不完；真的用到上限，隔天會自動恢復。把學生檔案改存 Google 雲端硬碟，可以省下 Cloudflare 的空間。</p></details>
+
+    <div class="cta">
+      <h2>準備好讓課堂熱鬧起來了嗎？</h2>
+      <p>登入、選範本、投影 QR Code，三十秒開始第一堂互動課。</p>
+      <a class="btn" href="/">開始使用點點板 →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div><a href="/">回到點點板</a> · <a href="/privacy/">隱私權政策</a> · <a href="/terms/">服務條款</a></div>
+<!--site-footer--><!--/site-footer-->
+</footer>
+
+<button class="to-top" id="toTop" type="button" title="回到頂端" aria-label="回到頂端" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
+<dialog class="lb" id="lb"><div class="lb-inner"><img alt=""><p></p></div><button class="x" aria-label="關閉"><svg class="gi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18" /> <path d="m6 6 12 12" /></svg></button></dialog>
+<script>
+(function(){
+  var lb=document.getElementById('lb'), img=lb.querySelector('img'), cap=lb.querySelector('p');
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('img.shot, img.phone');
+    if(!t) return;
+    img.src=t.currentSrc||t.src; img.alt=t.alt; cap.textContent=t.alt; lb.showModal();
+  });
+  lb.querySelector('.x').onclick=function(){lb.close()};
+  // 點外側空白處關閉
+  lb.addEventListener('click',function(e){ if(e.target===lb||e.target.classList.contains('lb-inner')) lb.close(); });
+  var tt=document.getElementById('toTop');
+  addEventListener('scroll',function(){tt.hidden=scrollY<600},{passive:true});
+  tt.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+  if('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

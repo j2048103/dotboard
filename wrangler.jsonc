@@ -1,0 +1,28 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "my-board",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
+    "not_found_handling": "single-page-application"
+  },
+  // 每個看板一個 Durable Object，資料存在 DO 內建的 SQLite（不佔 D1 額度）
+  "durable_objects": {
+    "bindings": [
+      { "name": "BOARD", "class_name": "BoardRoom" },
+      { "name": "DIRECTORY", "class_name": "Directory" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["BoardRoom"] },
+    { "tag": "v2", "new_sqlite_classes": ["Directory"] }
+  ],
+  // GOOGLE_CLIENT_ID 是公開值；最高管理者 ADMIN_EMAILS 用 `wrangler secret put ADMIN_EMAILS` 設定（不寫在檔案裡）
+  "vars": { "GOOGLE_CLIENT_ID": "" },
+  // 每日清理不用 cron（免費方案整個帳號只有 5 個），改由 Directory 的 alarm 執行（見 src/cleanup.js）
+  "triggers": { "crons": [] },
+  "observability": { "enabled": true }
+}

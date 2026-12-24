@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars
+site.config.json
+setup/state.json
+setup/.deploy-output.json
+我的網站資訊.txt

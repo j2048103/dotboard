@@ -1,0 +1,14 @@
+{
+  "name": "點點板",
+  "enName": "DotBoard",
+  "skin": "violet",
+  "icon": {
+    "type": "auto"
+  },
+  "iconKey": "",
+  "iconVersion": "v1",
+  "footer": {
+    "show": false
+  },
+  "siteUrl": "https://your-site.example"
+}

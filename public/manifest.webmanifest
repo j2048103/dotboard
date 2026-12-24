@@ -1,0 +1,16 @@
+{
+  "name": "點點板 DotBoard",
+  "short_name": "點點板",
+  "description": "為課堂設計的即時互動白板：學生免註冊、快問快答、觀摩互評、課後匯出",
+  "author": "點點板",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#eef2ff",
+  "theme_color": "#4f46e5",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "/icons/icon-192-v1.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512-v1.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512-v1.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
