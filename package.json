@@ -16,7 +16,7 @@
     "wrangler": "^4.176.2",
     "sharp": "^0.34.5"
   },
-  "kitBuilt": "2026-12-24 15:09",
+  "kitBuilt": "2026-12-25 01:49",
   "allowScripts": {
     "esbuild": true,
     "sharp": true,
