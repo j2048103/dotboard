@@ -6,6 +6,18 @@
 
 ## 使用者說「幫我安裝」時
 
+**建議做法：打開網頁版安裝精靈，陪使用者做完。**它已經處理了全部步驟（名字和樣子 → Cloudflare → 網址 → 上線 → Google 登入 → 雲端硬碟），
+Google 的用戶端檔案、Gmail 都由使用者在精靈網頁上自己選、自己填，不會經過聊天。
+
+1. 確認 `node -v` 是 22.19 以上（不夠新的話見下面「指令列做法」第 1 步），然後在背景執行 `node setup/web.mjs`（不要關掉它）。
+2. 它會打開瀏覽器，並在視窗印出 `http://127.0.0.1:…/#…` 的網址。沒有自動打開時，把整行網址（含 # 後面）給使用者。
+3. 使用者卡住時，請他說畫面上寫什麼。錯誤訊息可以展開「看原始訊息」，也有「複製訊息去問 AI 助理」按鈕。
+4. `node setup/setup.mjs status` 可以看目前做到哪裡。
+
+不要請使用者把 Google 的 JSON 檔、用戶端密碼貼到聊天裡，也不要代為輸入。
+
+### 指令列做法（網頁打不開，或使用者希望你直接操作時）
+
 依序做下面的事。每一步完成就用一句話回報，遇到錯誤先自己判斷原因、修正後重試，不要把技術細節丟給使用者。
 
 1. **檢查工具**：`node -v` 需要 22.19 以上（Cloudflare 工具的要求）。沒有的話：
@@ -42,13 +54,14 @@
    最後用 Gmail 登入 `網站網址/admin` →「儲存空間」→「連接 Google 雲端硬碟」。
 10. 打開網站確認：首頁正常、用 Gmail 登入後可以建立看板、手機用 QR Code 可以加入。
 
-使用者也可以不靠 AI，直接雙擊「開始安裝-Windows.bat」或「開始安裝-Mac.command」，精靈會一步步帶他做完。
+使用者也可以不靠 AI，直接雙擊「開始安裝-Windows.bat」或「開始安裝-Mac.command」，會打開網頁版安裝精靈，一步步帶他做完。
+`node setup/setup.mjs`（不加參數）是同一套流程的文字版，一問一答。
 
 ## 之後的維護
 
 - 改名稱／配色／圖示／頁尾：改 `site.config.json` → `node setup/setup.mjs brand` → `node setup/setup.mjs deploy --yes`
 - 每次部署前：`public/sw.js` 的 `CACHE_NAME` +1（`brand` 會自動做）。
-- **更新到新版安裝包**：請使用者把新版 ZIP 放進這個資料夾，執行 `node setup/setup.mjs update`（或雙擊安裝檔選「更新到新版」）。精靈會把 ZIP 解到暫存資料夾，由新版程式讀出舊設定（`setup/state.json`、`setup/applied.json`、`wrangler.jsonc` 的 name／GOOGLE_CLIENT_ID／routes、圖示檔），套到新版後把舊程式搬進「舊版備份-日期」資料夾再上線。不要手動用新版檔案覆蓋這個資料夾（會蓋掉 `wrangler.jsonc` 與 `setup/applied.json`）；萬一已經覆蓋，直接執行 `node setup/setup.mjs`，精靈會偵測並找回設定。
+- **更新到新版安裝包**：請使用者把新版 ZIP 放進這個資料夾，雙擊安裝檔，在精靈網頁按「更新到新版」（或執行 `node setup/setup.mjs update`）。精靈會把 ZIP 解到暫存資料夾，由新版程式讀出舊設定（`setup/state.json`、`setup/applied.json`、`wrangler.jsonc` 的 name／GOOGLE_CLIENT_ID／routes、圖示檔），套到新版後把舊程式搬進「舊版備份-日期」資料夾再上線。不要手動用新版檔案覆蓋這個資料夾（會蓋掉 `wrangler.jsonc` 與 `setup/applied.json`）；萬一已經覆蓋，雙擊安裝檔（或執行 `node setup/setup.mjs`），精靈會偵測並找回設定。
 - **移除網站**：在 Cloudflare 主控台刪除這個 Worker（看板資料會一起刪除、不能復原，先提醒使用者匯出作品），雲端硬碟資料夾與 Google 第三方存取權請使用者自己處理，本機資料夾移到資源回收筒。不要替使用者執行刪除指令，請他自己在主控台操作。
 - 本機測試：複製 `.dev.vars.example` 為 `.dev.vars`，執行 `npm run dev`，開 http://localhost:8795 ；`node scripts/smoke.mjs` 跑後端測試。
 

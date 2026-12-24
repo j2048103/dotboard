@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "setup": "node setup/setup.mjs",
+    "setup": "node setup/web.mjs",
+    "setup-text": "node setup/setup.mjs",
     "dev": "wrangler dev --port 8795 --local",
     "deploy": "wrangler deploy",
     "brand": "node setup/setup.mjs brand"
@@ -15,7 +16,7 @@
     "wrangler": "^4.176.2",
     "sharp": "^0.34.5"
   },
-  "kitBuilt": "2026-12-24 13:41",
+  "kitBuilt": "2026-12-24 15:09",
   "allowScripts": {
     "esbuild": true,
     "sharp": true,

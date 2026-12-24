@@ -1,7 +1,7 @@
 // 產生網站圖示（favicon、手機主畫面圖示）
 // type: 'auto'（內建便利貼圖案，跟著配色）、'image'（你的圖片）、'text'（一兩個字）
 import { deflateSync } from 'node:zlib';
-import { writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { writeFileSync, mkdirSync, existsSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const SIZES = [['favicon', 64, false], ['apple-touch-icon', 180, true], ['icon-192', 192, false], ['icon-512', 512, false], ['maskable-512', 512, true]];
@@ -67,6 +67,15 @@ async function loadSharp() {
 export async function makeIcons({ type = 'auto', image, text, colors, version, outDir }, log = console.log) {
   mkdirSync(outDir, { recursive: true });
   let used = type;
+  // png：網頁版安裝精靈在瀏覽器裡畫好的圖示（setup/my-icons/<名稱>.png），直接複製，不需要 sharp
+  if (type === 'png') {
+    const dir = join(outDir, '..', '..', 'setup', 'my-icons');
+    if (SIZES.every(([name]) => existsSync(join(dir, name + '.png')))) {
+      for (const [name] of SIZES) copyFileSync(join(dir, name + '.png'), join(outDir, `${name}-${version}.png`));
+      return 'png';
+    }
+    log('  （找不到你選的圖示檔，先用內建圖示）'); type = used = 'auto';
+  }
   const sharp = type === 'auto' ? null : await loadSharp();
   if (type !== 'auto' && !sharp) { log('  （找不到圖片處理工具 sharp，先用內建圖示。執行 npm install 後再試一次）'); used = 'auto'; }
   if (used === 'image' && (!image || !existsSync(image))) { log(`  （找不到圖片：${image || '未指定'}，先用內建圖示）`); used = 'auto'; }

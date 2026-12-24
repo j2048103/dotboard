@@ -4,4 +4,5 @@ node_modules/
 site.config.json
 setup/state.json
 setup/.deploy-output.json
+setup/my-icons/
 我的網站資訊.txt

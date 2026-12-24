@@ -17,6 +17,5 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-node setup\setup.mjs
-echo.
-pause
+node setup\web.mjs
+if errorlevel 1 pause

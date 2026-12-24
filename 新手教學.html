@@ -84,70 +84,60 @@ a { color:var(--a1); }
 <section id="ways">
   <h2><span class="n">2</span>選一種安裝方式</h2>
   <div class="cards">
-    <div class="card"><b>雙擊安裝（推薦新手）</b>Windows 雙擊 <span class="btn">開始安裝-Windows.bat</span>；Mac 在 <span class="btn">開始安裝-Mac.command</span> 按右鍵 →「打開」。精靈會用中文一步步問你。</div>
+    <div class="card"><b>雙擊安裝（推薦新手）</b>Windows 雙擊 <span class="btn">開始安裝-Windows.bat</span>；Mac 在 <span class="btn">開始安裝-Mac.command</span> 按右鍵 →「打開」。會出現一個黑色視窗，接著瀏覽器自動打開<b>安裝精靈網頁</b>，照著畫面按就好。</div>
     <div class="card"><b>請 Claude 幫你裝</b>用 Claude Code（或 Claude 桌面版的 Code 分頁）開啟這個資料夾，輸入「請幫我安裝這個白板網站」。</div>
     <div class="card"><b>請 ChatGPT 幫你裝</b>有 Codex 的話，用 Codex 開啟這個資料夾並輸入同一句話。只有一般 ChatGPT 的話，用雙擊安裝，卡住時截圖問它。</div>
   </div>
+  <div class="tip">安裝完成以前，<b>不要關掉黑色視窗</b>（可以縮到最小）。瀏覽器沒有自動打開的話，把黑色視窗裡那行 <code>http://127.0.0.1:…</code> 開頭的網址（連同 # 後面那段）複製到瀏覽器。這個網頁只有你自己的電腦打得開。</div>
   <h3>給一般 ChatGPT 的開場白（複製貼上）</h3>
   <div class="prompt">我正在用一個安裝精靈，把課堂互動白板網站架到我自己的 Cloudflare 帳號，過程中要設定 Google 登入（Google Cloud 的 OAuth 用戶端）。我不懂程式，請用繁體中文、一次一個步驟告訴我要按哪裡。我會把畫面截圖給你看。</div>
 </section>
 
 <section id="wizard">
-  <h2><span class="n">3</span>安裝精靈會問你什麼</h2>
+  <h2><span class="n">3</span>安裝精靈的六個步驟</h2>
+  <p>精靈網頁上方會顯示目前做到哪一步。中途關掉也沒關係，下次再雙擊「開始安裝」會接著做。</p>
   <ol>
-    <li><b>網站名稱</b>：中文名稱、英文名稱（可以不要）。會出現在網頁標題、手機主畫面。</li>
-    <li><b>主色調</b>：紫羅蘭、海洋藍、夕陽橘、櫻花粉、番茄紅、森林綠、墨色簡約，七選一。使用者之後也能自己切換。</li>
-    <li><b>網站圖示（favicon）</b>：用內建便利貼圖案、用你自己的圖片（把圖片檔拖進視窗就會出現路徑）、或用一兩個字。</li>
-    <li><b>頁尾個人標籤</b>：網頁最下方的小標籤，例如「王老師的教學實驗室」，可以設定前面的小圖案、版權文字、標語、點了要連去的網址。不想要可以選不放。</li>
-    <li><b>網站英文代號</b>：會變成網址的一部分，例如 <code>myboard</code>。</li>
+    <li><b>名字和樣子</b>：網站的中文名稱、英文名稱（可以不填）、主色調（七種）、圖示（內建便利貼圖案、自己的圖片、或一兩個字），以及網頁最下面的個人標籤（可以不放）。上方會即時預覽。</li>
+    <li><b>Cloudflare</b>：註冊或登入，讓精靈可以幫你上傳網站（見第 4 段）。</li>
+    <li><b>網址</b>：取網站代號（例如 <code>myboard</code>）。帳號第一次用時，還要取網址的第二段（例如 <code>wangteacher</code>），畫面會直接顯示完整網址。</li>
+    <li><b>上線</b>：自動上傳，大約 1 分鐘。</li>
+    <li><b>Google 登入</b>：照四頁說明到 Google 按幾個按鈕，最後把 Google 給你的檔案交給精靈（見第 5 段）。</li>
+    <li><b>雲端硬碟（選用）</b>：學生上傳的檔案要不要存到你的 Google 雲端硬碟（見第 6 段）。</li>
   </ol>
-  <div class="tip">每一題都有預設答案，看不懂可以直接按 <span class="btn">Enter</span>。之後隨時能重新執行、選「修改外觀」改掉。</div>
+  <div class="tip">不知道要填什麼，直接按「下一步」就好。之後隨時能再雙擊「開始安裝」，選「改名字、顏色、圖示、頁尾」改掉。</div>
 </section>
 
 <section id="cloudflare">
   <h2><span class="n">4</span>Cloudflare：把網站放上網路</h2>
   <ol>
-    <li>精靈說「按 Enter 開啟瀏覽器」後，會打開 Cloudflare 登入頁。</li>
-    <li>沒有帳號：按 <span class="btn">Sign up</span>，輸入 Email 和密碼，到信箱收驗證信。</li>
-    <li>登入後會看到授權畫面，按 <span class="btn">Allow</span>。看到「You have granted authorization」就回到安裝視窗。</li>
-    <li>接著精靈會上傳網站。第一次會請你幫 Cloudflare 帳號取一個「免費網址的名字」：打一個小寫英文名字（例如 <code>wangteacher</code>）再按 Enter。這個名字整個帳號共用，取了不能改。</li>
-    <li>完成後會顯示你的網站網址，例如 <code>https://myboard.wangteacher.workers.dev</code>。</li>
+    <li>沒有帳號：按 <span class="btn">我還沒有帳號</span>，精靈會打開註冊頁。填 Email 和密碼按 <span class="btn">Sign up</span>，到信箱收驗證信。</li>
+    <li>按 <span class="btn">打開 Cloudflare 授權頁</span>，在打開的網頁拉到最下面按 <span class="btn">Allow</span>，再回到精靈網頁，會自動繼續。</li>
+    <li>第一次會先下載約 250 MB 的工具，大約 1～5 分鐘，等它跑完就好。</li>
+    <li>取好網址、按「用這個網址」後，精靈會上傳網站並等它可以打開。</li>
   </ol>
   <details><summary>（少數人）我已經有自己的網域，可以用嗎？</summary>
-    可以，但不是必要的，沒有網域的人請跳過這一段。網域要先加到 Cloudflare（Cloudflare 後台 → 新增網域，照指示改 DNS 伺服器）。精靈問「你有自己的網域嗎」時回答 y，輸入例如 <code>board.myschool.tw</code>。
+    可以，但不是必要的，沒有網域的人請跳過這一段。網域要先加到 Cloudflare（Cloudflare 後台 → 新增網域，照指示改 DNS 伺服器）。在「網址」那一步打開「我有自己的網域」，填例如 <code>board.myschool.tw</code>。
   </details>
 </section>
 
 <section id="google">
   <h2><span class="n">5</span>Google：讓老師可以登入</h2>
-  <p>學生不用登入，但<b>老師要用 Google 帳號登入才能建立看板</b>。精靈會幫你一頁一頁打開 Google 網站，照著按就好（約 5 分鐘）：</p>
-  <h3>A. 建立專案</h3>
-  <ol><li>專案名稱隨意（例如「我的白板」）→ <span class="btn">建立</span>。</li><li>建立好後確認畫面左上角已經切換到這個專案。</li></ol>
-  <h3>B. 設定登入畫面</h3>
+  <p>學生不用登入，但<b>老師要用 Google 帳號登入才能建立看板</b>。精靈會分四頁帶你做，每一頁都有按鈕直接打開要去的 Google 頁面（約 10 分鐘）：</p>
   <ol>
-    <li>在「Google Auth Platform → 總覽」按 <span class="btn">開始</span>。</li>
-    <li>應用程式名稱：填你的網站名稱；使用者支援電子郵件：選你的 Gmail → <span class="btn">下一步</span>。</li>
-    <li>目標對象：選 <span class="btn">外部</span> → 下一步。聯絡資訊：填你的 Gmail → 下一步 → 勾選同意 → <span class="btn">建立</span>。</li>
+    <li><b>建立專案</b>：名稱隨意（例如「my board」）→ <span class="btn">建立</span>，確認畫面左上角已經切換到這個專案。</li>
+    <li><b>設定登入畫面</b>：按 <span class="btn">開始</span>，填網站名稱和你的 Gmail，目標對象選 <span class="btn">外部</span> → 建立。再到「目標對象」按 <span class="btn">發布應用程式</span>，沒發布的話其他老師登入不了。</li>
+    <li><b>建立用戶端</b>：類型選 <span class="btn">網頁應用程式</span>，把精靈畫面上的兩行網址分別貼到「已授權的 JavaScript 來源」和「已授權的重新導向 URI」（旁邊有複製按鈕）。按 <span class="btn">建立</span> 後，在跳出的視窗按 <span class="btn">下載 JSON</span>。</li>
+    <li><b>交給安裝精靈</b>：選剛才下載的檔案（在「下載」資料夾，檔名開頭是 <code>client_secret</code>），填你的 Gmail（你會是最高管理者），按 <span class="btn">設定 Google 登入</span>。</li>
   </ol>
-  <h3>C. 建立用戶端</h3>
-  <ol>
-    <li>「用戶端 → 建立用戶端」，應用程式類型選 <span class="btn">網頁應用程式</span>。</li>
-    <li>已授權的 JavaScript 來源 → 新增：你的網站網址（精靈會顯示，例如 <code>https://myboard.wangteacher.workers.dev</code>）。</li>
-    <li>已授權的重新導向 URI → 新增：網站網址後面加 <code>/api/drive/callback</code>。</li>
-    <li>按 <span class="btn">建立</span>，複製「用戶端 ID」（結尾是 <code>.apps.googleusercontent.com</code>），貼回安裝視窗。</li>
-  </ol>
-  <h3>D. 發布</h3>
-  <ol><li>「目標對象」頁面按 <span class="btn">發布應用程式</span> → 確認。沒發布的話只有測試帳號能登入。</li></ol>
-  <div class="warn">「用戶端密碼」就像密碼一樣，不要貼到聊天、群組或文件裡。只有在第 6 步設定雲端硬碟時，貼到安裝視窗。</div>
+  <div class="warn">那個 JSON 檔裡有密鑰，不要傳到聊天、群組或雲端。設定好之後請把它丟到資源回收筒。精靈只會把它存進 Cloudflare 的加密設定，不會寫進資料夾裡的檔案。</div>
 </section>
 
 <section id="drive">
   <h2><span class="n">6</span>（選用）學生檔案存到你的 Google 雲端硬碟</h2>
-  <p>不設定也能用：學生的照片、錄音存在 Cloudflare（免費 5 GB、單檔 10 MB）。想要更大空間（單檔 50 MB）就設定這一步：</p>
+  <p>不設定也能用：學生的照片、錄音存在 Cloudflare（免費 5 GB、單檔 10 MB）。想要更大空間（單檔 50 MB）就做這一步：</p>
   <ol>
-    <li>精靈會開啟 Google Drive API 頁面，按 <span class="btn">啟用</span>。</li>
-    <li>到「用戶端」點你剛剛建立的用戶端，複製「用戶端密碼」，貼到安裝視窗（畫面會顯示成 *）。</li>
-    <li>用你的 Gmail 登入網站的 <code>/admin</code> 管理後台 → <span class="btn">儲存空間</span> → <span class="btn">連接 Google 雲端硬碟</span>。</li>
+    <li>按精靈畫面上的 <span class="btn">打開雲端硬碟 API</span>，確認左上角是剛才的專案，按 <span class="btn">啟用</span>。</li>
+    <li>按 <span class="btn">打開管理後台</span>，用你的 Gmail 登入 → <span class="btn">儲存空間</span> → <span class="btn">連接 Google 雲端硬碟</span>，照畫面按「允許」。</li>
   </ol>
   <p>網站只能存取它自己建立的資料夾，看不到你雲端硬碟裡的其他檔案。每個看板會自動建立一個子資料夾。</p>
 </section>
@@ -169,10 +159,10 @@ a { color:var(--a1); }
   <ol>
     <li>下載新版安裝包 ZIP（<b>不用解壓縮</b>）。</li>
     <li>把 ZIP 放進你當初安裝的資料夾（裡面有「開始安裝」和「我的網站資訊.txt」的那個）。</li>
-    <li>雙擊「開始安裝」→ 選 <span class="btn">更新到新版</span>。精靈會顯示目前版本和新版本，約 1～2 分鐘完成並自動重新上線。</li>
+    <li>雙擊「開始安裝」→ 精靈網頁的選單會出現 <span class="btn">更新到新版</span>，按下去會顯示目前版本和新版本，再按 <span class="btn">現在更新</span>，約 1～2 分鐘完成並自動重新上線。</li>
     <li>舊的檔案會收進「舊版備份-日期」資料夾。確認網站正常後，可以把這個資料夾和 ZIP 丟到資源回收筒。</li>
   </ol>
-  <details><summary>選單裡沒有「更新到新版」（2026/12/24 以前裝的版本）</summary>把新版 ZIP 放進舊資料夾 → 在 ZIP 上按右鍵「解壓縮全部」（Mac 直接雙擊 ZIP）→ 打開解壓縮出來的資料夾 → 雙擊裡面的「開始安裝」。精靈會自動找到你的舊網站，選「把舊網站更新到新版」就好。完成後，解壓縮出來的那個資料夾可以丟到資源回收筒，之後繼續用舊的資料夾。</details>
+  <details><summary>選單裡沒有「更新到新版」（2026/12/24 以前裝的版本）</summary>把新版 ZIP 放進舊資料夾 → 在 ZIP 上按右鍵「解壓縮全部」（Mac 直接雙擊 ZIP）→ 打開解壓縮出來的資料夾 → 雙擊裡面的「開始安裝」。精靈會自動找到你的舊網站，按「更新它」就好。完成後，解壓縮出來的那個資料夾可以丟到資源回收筒，之後繼續用舊的資料夾。</details>
   <details><summary>不小心把新版直接解壓縮、蓋掉了舊資料夾</summary>沒關係，網站資料不會不見。雙擊「開始安裝」，精靈會發現設定變回預設值，幫你從安裝進度檔和網站本身把設定找回來再上線。如果它請你貼「用戶端 ID」，到 Google Cloud 主控台 → Google Auth Platform → 用戶端 複製即可。</details>
   <div class="tip">如果你曾經請 AI 助理改過網站程式，更新會換成新版程式，原本的修改留在「舊版備份」資料夾裡，可以請 AI 助理參考那份再改一次。</div>
 </section>
@@ -193,20 +183,21 @@ a { color:var(--a1); }
   <h2><span class="n">?</span>常見問題</h2>
   <details><summary>真的完全免費嗎？</summary>是的，使用 Cloudflare 免費方案：每天 10 萬次請求、資料 5 GB。一般學校一天幾個班上課都用不完。即時互動的訊息也算在請求次數裡，如果真的用到上限，隔天會自動恢復。</details>
   <details><summary>安裝到一半關掉了怎麼辦？</summary>再雙擊一次安裝檔，精靈會從斷掉的地方繼續。</details>
+  <details><summary>瀏覽器沒有打開安裝精靈的網頁</summary>看一下黑色視窗，把 <code>http://127.0.0.1:</code> 開頭的那一整行網址（包含 # 後面那段）複製到瀏覽器網址列。如果網頁說「已經失效」，關掉網頁和黑色視窗，重新雙擊「開始安裝」。實在打不開的話，可以請 AI 助理改用文字版：在資料夾裡執行 <code>node setup/setup.mjs</code>，會用一問一答的方式做同樣的事。</details>
   <details><summary>有新版安裝包，怎麼更新？</summary>把新版 ZIP 放進原本的安裝資料夾，雙擊「開始安裝」，選「更新到新版」。資料和設定都會保留，詳細步驟見上面第 8 步。</details>
   <details><summary>怎麼移除網站？</summary>到 Cloudflare 刪除網站、把電腦上的資料夾丟到資源回收筒；有連接雲端硬碟的話再處理雲端硬碟資料夾。詳細步驟見上面第 9 步，刪除前記得先匯出學生作品。</details>
-  <details><summary>想改名稱、配色、圖示或頁尾</summary>再執行一次安裝，選「修改外觀」。改完會自動重新上線。</details>
+  <details><summary>想改名稱、配色、圖示或頁尾</summary>再雙擊「開始安裝」，在選單按「改名字、顏色、圖示、頁尾」。改完會自動重新上線。</details>
   <details><summary>換了圖示，iPhone 主畫面還是舊的</summary>iPhone／iPad 不會自動更新主畫面圖示，請長按移除，再用 Safari 打開網站 → 分享 →「加入主畫面」。資料不會不見。Android 通常幾天內會自動更新。</details>
   <details><summary>Mac 說「無法打開，因為它來自未識別的開發者」</summary>在檔案上按右鍵 →「打開」→ 再按一次「打開」。或到「系統設定 → 隱私權與安全性」按「強制打開」。</details>
   <details><summary>Windows 跳出「Windows 已保護您的電腦」</summary>按「其他資訊」→「仍要執行」。</details>
   <details><summary>老師登入時出現「redirect_uri_mismatch」或「origin 不允許」</summary>Google 用戶端裡的「已授權的 JavaScript 來源」要和網站網址一字不差（開頭 https://，結尾不要加 /）。改好後等 5 分鐘再試。</details>
-  <details><summary>安裝精靈停在「上傳中」或好像卡住</summary>請用最新的安裝包。新版會先用中文請你幫 Cloudflare 帳號取「免費網址的名字」（小寫英文，例如 <code>wangteacher</code>，整個帳號共用、取了不能改），不會再出現英文問題。萬一還是看到英文問題：<code>Would you like to register a workers.dev subdomain now?</code> 按 <span class="btn">y</span> 再按 Enter；<code>What would you like your workers.dev subdomain to be?</code> 打一個小寫英文名字再按 Enter；<code>Ok to proceed?</code> 按 <span class="btn">y</span> 再按 Enter。</details>
+  <details><summary>安裝精靈停在「上傳中」或好像卡住</summary>第一次要下載約 250 MB 的工具，網路慢時可能要 5 分鐘以上，請先等一下。超過 10 分鐘沒有動靜，關掉網頁和黑色視窗，重新雙擊「開始安裝」，會接著上次的地方繼續。學校網路有時會擋下載，可以換手機熱點試試。</details>
   <details><summary>精靈說 Node.js 太舊</summary>Cloudflare 的工具需要 Node.js 22.19 以上。Windows 可以讓精靈自動更新（跳出視窗請按「是」），更新後關掉黑色視窗、再雙擊一次安裝檔；Mac 請到 nodejs.org 下載「LTS」版安裝。</details>
   <details><summary>老師和學生要連同一個網路嗎？</summary>不用，網站放在網路上，能上網就能用。但有些學校的上網過濾會擋新網站，第一次在教室用之前，請先用學生的平板連學校 Wi-Fi 試開一次，被擋的話請資訊組把你的網站網址加進允許清單。</details>
   <details><summary>怎麼讓其他老師也能用我的網站？</summary>用你的 Gmail 登入網站的 <code>/admin</code>（管理後台）→「老師白名單」加入老師的 Email，或加整個學校網域（例如 <code>@xxx.edu.tw</code>）。他們的看板資料都存在你的 Cloudflare；如果你連接了雲端硬碟，學生上傳的檔案會存在<b>你的</b>雲端硬碟。不想這樣的話，請他們用這個安裝包自己架一份。</details>
   <details><summary>除了 Google 帳號還能用別的方式登入嗎？</summary>目前老師只能用 Google 帳號登入，學生不用帳號。</details>
   <details><summary>資料存在哪裡？怎麼刪除？</summary>文字內容存在你的 Cloudflare；學生上傳的檔案在連接雲端硬碟前存 Cloudflare、連接後存你的雲端硬碟（每個看板一個資料夾）。刪除的看板會先放在首頁「已刪除」分頁，30 天內老師可以自己按「復原」，滿 30 天後在半夜自動永久清除（含檔案，雲端硬碟的移到垃圾桶）；刪除的貼文會進那個看板的「資源回收筒」，沒有期限、可以隨時還原，按「永久刪除」才救不回來；刪除前可以先按「先下載學生作品」；老師也可以在看板設定「保存期限」，例如學期結束自動刪除；管理後台的「清除資料」可以立即清除某個看板，「所有看板」也會顯示每個看板用了多少空間。沒有貼出去的上傳檔案 24 小時後自動清掉。詳細說明在網站的「使用說明 → 常見問題」。</details>
-  <details><summary>出現看不懂的紅色錯誤</summary>把整段訊息複製（或截圖）貼給 Claude 或 ChatGPT，說「我在安裝課堂白板網站時出現這個錯誤」，它會告訴你怎麼處理。</details>
+  <details><summary>出現看不懂的紅色錯誤</summary>先按「再試一次」。還是不行的話，按 <span class="btn">複製訊息去問 AI 助理</span>，貼給 Claude 或 ChatGPT，它會告訴你怎麼處理。</details>
 </section>
 </main>
 <button id="toTop" aria-label="回到頂端" title="回到頂端"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg></button>

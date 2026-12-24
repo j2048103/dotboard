@@ -8,5 +8,5 @@ if ! command -v node >/dev/null 2>&1; then
     open https://nodejs.org; read -p "按 Enter 關閉"; exit 1
   fi
 fi
-node setup/setup.mjs
+node setup/web.mjs
 read -p "按 Enter 關閉"

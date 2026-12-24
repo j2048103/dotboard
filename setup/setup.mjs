@@ -12,6 +12,8 @@
 //   node setup/setup.mjs status       看目前進度
 //   node setup/setup.mjs update       更新到新版（先把新版安裝包 ZIP 放進這個資料夾）
 //   node setup/setup.mjs upgrade --from <舊資料夾>   由新版安裝包執行：把舊網站更新到這一版
+//   node setup/setup.mjs repair       新版檔案蓋掉舊資料夾後，找回設定並重新上線
+//   （平常雙擊「開始安裝」打開的是網頁版：setup/web.mjs；這支是文字版，網頁打不開時用）
 import { readFileSync, writeFileSync, existsSync, mkdirSync, unlinkSync, readdirSync, renameSync, statSync, cpSync, mkdtempSync } from 'node:fs';
 import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -37,7 +39,9 @@ const saveState = () => writeFileSync(STATE, JSON.stringify(state, null, 2) + '\
 
 let rl = null;
 const rlx = () => (rl ||= readline.createInterface({ input: process.stdin, output: process.stdout }));
-const ask = (q, def = '') => new Promise((res) => rlx().question(`  ${q}${def ? C.d(`（直接按 Enter = ${def}）`) : ''}：`, (a) => res(a.trim() || def)));
+// 網頁版安裝精靈在背景呼叫這支程式時（KIT_NONINTERACTIVE=1），不能停下來問問題：直接說明卡在哪裡
+const NONINTERACTIVE = !!process.env.KIT_NONINTERACTIVE;
+const ask = (q, def = '') => NONINTERACTIVE ? (def ? Promise.resolve(def) : Promise.reject(new Error(`這一步需要你手動回答：「${q}」。請把這段訊息給 AI 助理，請它協助用文字版安裝精靈處理。`))) : new Promise((res) => rlx().question(`  ${q}${def ? C.d(`（直接按 Enter = ${def}）`) : ''}：`, (a) => res(a.trim() || def)));
 const yes = async (q, def = true) => { const a = (await ask(`${q} ${def ? '[Y/n]' : '[y/N]'}`)).toLowerCase(); return a ? a.startsWith('y') || a === '是' || a === '好' : def; };
 async function choose(q, opts, def = 0) {
   log(`  ${q}`);
@@ -323,7 +327,7 @@ async function stepDrive(interactive = true) {
 // 原則：只換程式和說明；網站名字、Google 登入、網域、外觀、安裝進度都沿用。舊檔案先搬進「舊版備份-日期」資料夾，不刪除。
 const PLACEHOLDER = 'https://your-site.example';
 const KEEP = new Set(['node_modules', '.wrangler', '.dev.vars', 'site.config.json', '我的網站資訊.txt']);
-const KEEP_IN_SETUP = ['state.json', '.deploy-output.json'];
+const KEEP_IN_SETUP = ['state.json', '.deploy-output.json', 'my-icons'];
 const isBlank = (a) => !a || !a.siteUrl || a.siteUrl === PLACEHOLDER;
 const kitVersion = (dir) => loadJson(join(dir, 'package.json'), {}).kitBuilt || '';
 const verText = (v) => (v ? v.replace(/^(\d{4})-(\d\d)-(\d\d).*$/, '$1/$2/$3') + ' 版' : '舊版');
@@ -429,9 +433,10 @@ async function upgradeFrom(oldDir) {
     }
     cpSync(src, dst, { recursive: true, force: true });
   }
+  // 進度檔、自己的圖示一定要用舊資料夾原本的（新版資料夾裡的那份是新安裝包自己的，不能蓋過去）
   for (const f of KEEP_IN_SETUP) {
     const b = join(bk, 'setup', f), t = join(OLD, 'setup', f);
-    if (existsSync(b) && !existsSync(t)) writeFileSync(t, readFileSync(b));
+    if (existsSync(b)) cpSync(b, t, { recursive: true, force: true });
   }
   ok(`程式和說明已換成新版（舊檔案收在「${bkName}」資料夾）`);
 
@@ -481,7 +486,7 @@ async function updateFromZip() {
   if (r.code || !cand) { log(C.r('  這個 ZIP 打不開，或不是白板網站的安裝包。請重新下載一次再試。')); return; }
   const cur = kitVersion(ROOT), nv = kitVersion(cand);
   log(`  版本：${verText(cur)} → ${C.b(verText(nv))}`);
-  if (cur && nv && nv <= cur && !(await yes('這個安裝包沒有比目前的新，還是要更新嗎？', false))) return;
+  if (cur && nv && nv <= cur && !argv.includes('--yes') && !(await yes('這個安裝包沒有比目前的新，還是要更新嗎？', false))) return;
   if (rl) { rl.close(); rl = null; }
   const code = await new Promise((res) => { const p = spawn(process.execPath, [join(cand, 'setup', 'setup.mjs'), 'upgrade', '--from', ROOT], { cwd: cand, stdio: 'inherit' }); p.on('close', res); p.on('error', () => res(1)); });
   if (code) process.exit(code);
@@ -524,6 +529,7 @@ async function main() {
   if (cmd === 'update') return updateFromZip();
   if (cmd === 'upgrade') return upgradeFrom(flag('--from'));
   if (cmd === 'finish-update') return finishUpdate(argv.includes('--npm'), flag('--backup'));
+  if (cmd === 'repair') return repairInPlace();
 
   // 新版檔案直接蓋掉舊資料夾時，設定檔會變回預設值：先幫忙找回來
   if (state.done.deploy && isBlank(loadApplied())) {
