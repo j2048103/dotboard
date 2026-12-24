@@ -144,7 +144,7 @@ function home() {
 
   app.append(h('div.home',
     h('header.home-head',
-      h('div.brand', h('img', { src: '/icons/icon-192-v1.png', alt: '', width: 40, height: 40 }), h('b', '點點板'), h('span', 'DotBoard')),
+      h('a.brand', { href: '/', title: '回首頁', onclick: (e) => { e.preventDefault(); go('/'); window.scrollTo({ top: 0, behavior: 'smooth' }); } }, h('img', { src: '/icons/icon-192-v1.png', alt: '', width: 40, height: 40 }), h('b', '點點板'), h('span', 'DotBoard')),
       headRight),
     h('section.hero.has-art',
       h('div.hero-text',

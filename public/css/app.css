@@ -764,7 +764,7 @@ html:has(.home), html:has(.admin) { overflow-x: clip; }
 
 /* 管理後台 */
 .admin { max-width: 1000px; margin: 0 auto; padding: 18px 20px 60px; display: flex; flex-direction: column; gap: 18px; }
-.admin .brand { text-decoration: none; color: inherit; }
+a.brand { text-decoration: none; color: inherit; cursor: pointer; }
 .admin-stats { grid-template-columns: repeat(4, 1fr); }
 .admin-card { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; box-shadow: var(--shadow-sm); }
 .admin-card h3 { margin: 0; font-size: 17px; flex: 1; }
