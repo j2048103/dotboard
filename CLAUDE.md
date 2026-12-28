@@ -46,7 +46,15 @@ Google 的用戶端檔案、Gmail 都由使用者在精靈網頁上自己選、�
    3. https://console.cloud.google.com/auth/clients/create →「網頁應用程式」
       - 已授權的 JavaScript 來源：`網站網址`
       - 已授權的重新導向 URI：`網站網址/api/drive/callback`
-   4. https://console.cloud.google.com/auth/audience →「發布應用程式」
+   4. https://console.cloud.google.com/auth/branding（品牌頁，沒填的話下一步的發布按鈕可能是灰的）：
+      - 應用程式首頁：`網站網址/`
+      - 應用程式隱私權政策連結：`網站網址/privacy/`（網站已經有這一頁）
+      - 應用程式服務條款連結：`網站網址/terms/`（網站已經有這一頁）
+      - 已授權網域：網站的主網域（免費網址是 `名字.workers.dev`，自有網域例如 `myschool.tw`），沒有就新增
+      - 不要上傳標誌（不然要送 Google 驗證），按「儲存」
+   5. https://console.cloud.google.com/auth/audience →「發布應用程式」→「確認」。按鈕還是灰的，先確認品牌頁都儲存了；
+      還是不行，請他在同一頁的「測試使用者」加入自己和其他老師的 Gmail 先使用（有連接雲端硬碟的話，大約每 7 天要重新連接一次）。
+      免費的 workers.dev 網址能不能通過品牌頁還沒有實際試過，不要跟使用者保證。
    然後執行 `node setup/setup.mjs google --client-id <用戶端ID>`。
 8. **最高管理者**：`node setup/setup.mjs admin --email <Gmail>`（存在 Cloudflare 加密設定，不寫進檔案）。
 9. **（選用）Google 雲端硬碟存學生檔案**：請使用者先在 https://console.cloud.google.com/apis/library/drive.googleapis.com 按「啟用」，

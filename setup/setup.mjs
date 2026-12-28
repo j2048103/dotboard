@@ -19,7 +19,7 @@ import { join, dirname, resolve, relative, isAbsolute } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
 import readline from 'node:readline';
-import { ROOT, SKINS, applyBrand, loadApplied, setWorkerConfig, readWorkerConfig, adoptIcons } from './brand.mjs';
+import { ROOT, SKINS, applyBrand, loadApplied, setWorkerConfig, readWorkerConfig, adoptIcons, authDomain } from './brand.mjs';
 
 const P = (...a) => join(ROOT, ...a);
 const STATE = P('setup', 'state.json');
@@ -263,8 +263,17 @@ const GOOGLE_STEPS = (url) => `
      4. 按「建立」，畫面會顯示「用戶端 ID」（一長串，結尾是 .apps.googleusercontent.com）
         ${C.y('用戶端密碼也先複製起來，等一下設定雲端硬碟時會用到（請不要給別人看）')}
 
-  ${C.b('D. 發布（Google Auth Platform → 目標對象 → 發布應用程式 → 確認）')}
-     沒有發布的話，只有你自己加進「測試使用者」的帳號才能登入。
+  ${C.b('D. 填網站網址（Google Auth Platform → 品牌）')}　沒填的話，下一步的發布按鈕可能是灰的
+     1. 應用程式首頁：${C.c(url + '/')}
+     2. 應用程式隱私權政策連結：${C.c(url + '/privacy/')}
+     3. 應用程式服務條款連結：${C.c(url + '/terms/')}
+     4. 已授權網域：沒有 ${C.c(authDomain(url))} 的話，按「新增網域」加上
+     5. 不要上傳標誌（不然要送 Google 驗證）→ 按「儲存」
+
+  ${C.b('E. 發布（Google Auth Platform → 目標對象 → 發布應用程式 → 確認）')}
+     沒有發布的話，其他老師可能登入不了。
+     按鈕還是灰的：先確認 D 的網址都儲存了。還是不行，可以在同一頁的「測試使用者」加入你和其他老師的 Gmail，
+     先這樣使用（有連接雲端硬碟的話，大約每 7 天要重新連接一次，發布後就不用）。
 `;
 
 async function stepGoogle(clientIdArg) {
@@ -279,7 +288,9 @@ async function stepGoogle(clientIdArg) {
     await pause('B 做完後按 Enter，開啟建立用戶端頁面');
     openUrl('https://console.cloud.google.com/auth/clients/create');
     for (;;) { id = await ask('請貼上「用戶端 ID」'); if (clientIdOk(id)) break; warn('看起來不像用戶端 ID（應該是「數字-一串英數字.apps.googleusercontent.com」），請再貼一次'); }
-    await pause('最後做 D「發布應用程式」，按 Enter 開啟目標對象頁面');
+    await pause('接著做 D「填網站網址」，按 Enter 開啟品牌頁面');
+    openUrl('https://console.cloud.google.com/auth/branding');
+    await pause('D 儲存後，最後做 E「發布應用程式」，按 Enter 開啟目標對象頁面');
     openUrl('https://console.cloud.google.com/auth/audience');
     await pause('發布完成後按 Enter');
   } else if (!clientIdOk(id)) { log(C.r('  用戶端 ID 格式不對')); process.exit(1); }

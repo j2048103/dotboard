@@ -122,13 +122,15 @@ a { color:var(--a1); }
 
 <section id="google">
   <h2><span class="n">5</span>Google：讓老師可以登入</h2>
-  <p>學生不用登入，但<b>老師要用 Google 帳號登入才能建立看板</b>。精靈會分四頁帶你做，每一頁都有按鈕直接打開要去的 Google 頁面（約 10 分鐘）：</p>
+  <p>學生不用登入，但<b>老師要用 Google 帳號登入才能建立看板</b>。精靈會分五頁帶你做，每一頁都有按鈕直接打開要去的 Google 頁面（約 10 分鐘）：</p>
   <ol>
     <li><b>建立專案</b>：名稱隨意（例如「my board」）→ <span class="btn">建立</span>，確認畫面左上角已經切換到這個專案。</li>
-    <li><b>設定登入畫面</b>：按 <span class="btn">開始</span>，填網站名稱和你的 Gmail，目標對象選 <span class="btn">外部</span> → 建立。再到「目標對象」按 <span class="btn">發布應用程式</span>，沒發布的話其他老師登入不了。</li>
+    <li><b>設定登入畫面</b>：按 <span class="btn">開始</span>，填網站名稱和你的 Gmail，目標對象選 <span class="btn">外部</span> → 建立。</li>
+    <li><b>填網站網址，然後發布</b>：在「品牌」頁貼上精靈畫面上的首頁、隱私權政策、服務條款網址（這些頁面你的網站都已經有了），確認「已授權網域」有精靈列出的那一行，不要上傳標誌，按 <span class="btn">儲存</span>。再到「目標對象」按 <span class="btn">發布應用程式</span>，沒發布的話其他老師可能登入不了。</li>
     <li><b>建立用戶端</b>：類型選 <span class="btn">網頁應用程式</span>，把精靈畫面上的兩行網址分別貼到「已授權的 JavaScript 來源」和「已授權的重新導向 URI」（旁邊有複製按鈕）。按 <span class="btn">建立</span> 後，在跳出的視窗按 <span class="btn">下載 JSON</span>。</li>
     <li><b>交給安裝精靈</b>：選剛才下載的檔案（在「下載」資料夾，檔名開頭是 <code>client_secret</code>），填你的 Gmail（你會是最高管理者），按 <span class="btn">設定 Google 登入</span>。</li>
   </ol>
+  <details><summary>「發布應用程式」是灰的，按不下去</summary>先回「品牌」頁，確認網址都填了，也按了「儲存」。還是不行，可以在「目標對象」頁的「測試使用者」加入你和其他老師的 Gmail，先這樣使用。這時如果有連接雲端硬碟，大約每 7 天要重新連接一次，發布後就不用。</details>
   <div class="warn">那個 JSON 檔裡有密鑰，不要傳到聊天、群組或雲端。設定好之後請把它丟到資源回收筒。精靈只會把它存進 Cloudflare 的加密設定，不會寫進資料夾裡的檔案。</div>
 </section>
 

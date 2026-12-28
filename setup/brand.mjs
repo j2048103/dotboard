@@ -139,6 +139,14 @@ export function setWorkerConfig({ workerName, googleClientId, domain } = {}) {
   write(f, s);
 }
 
+// Google 品牌頁「已授權網域」要填的主網域：board.myschool.tw → myschool.tw、my-board.wang.workers.dev → wang.workers.dev
+export function authDomain(siteUrl) {
+  let host = '';
+  try { host = new URL(siteUrl).hostname; } catch { return ''; }
+  const parts = host.split('.');
+  const three = host.endsWith('.workers.dev') || /\.(com|edu|org|net|gov|idv|co|ac|k12|sch)\.[a-z]{2}$/.test(host);
+  return parts.slice(three ? -3 : -2).join('.');
+}
 export function readWorkerConfig(root = ROOT) {
   const f = join(root, 'wrangler.jsonc');
   const s = existsSync(f) ? read(f) : '';

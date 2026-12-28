@@ -6,7 +6,7 @@ import { join, dirname, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { ROOT, SKINS, applyBrand, loadApplied, setWorkerConfig, readWorkerConfig } from './brand.mjs';
+import { ROOT, SKINS, applyBrand, loadApplied, setWorkerConfig, readWorkerConfig, authDomain } from './brand.mjs';
 
 export { ROOT, SKINS };
 const P = (...a) => join(ROOT, ...a);
@@ -339,6 +339,7 @@ export function status() {
   return {
     done: state.done,
     siteUrl: state.siteUrl || '',
+    authDomain: authDomain(state.siteUrl),
     subdomain: state.subdomain || '',
     accountId: state.accountId || '',
     picked: !!state.picked,
