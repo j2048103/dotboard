@@ -14,9 +14,9 @@
     "leaflet": "^1.9.4",
     "qrcode-generator": "^1.4.4",
     "wrangler": "^4.176.2",
-    "sharp": "^0.34.5"
+    "sharp": "^0.35.6"
   },
-  "kitBuilt": "2026-12-29 20:10",
+  "kitBuilt": "2026-12-29 20:12",
   "allowScripts": {
     "esbuild": true,
     "sharp": true,
