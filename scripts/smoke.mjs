@@ -203,10 +203,32 @@ err = null;
 try { await stu.op('timer.set', { duration: 5 }); } catch (e) { err = e.message; }
 ok(err === 'forbidden', '學生不能操作計時器');
 
+// 看板密碼防猜
+{
+  const r = await api('/api/boards', { board: { title: '密碼防猜' }, password: 'right-pw' });
+  const b2 = r.data.id, tries = [];
+  for (let i = 0; i < 62; i++) tries.push((await api(`/api/boards/${b2}/join`, { cid: 'guess', name: 'x', pw: 'no' + i }, '-')).data.error);
+  ok(tries[0] === 'password' && tries[59] === 'password' && tries[61] === 'too_many', '看板密碼輸錯太多次會暫停');
+  ok((await api(`/api/boards/${b2}/join`, { cid: 'own', name: 'x', k: r.data.adminKey }, '-')).data.role === 'admin', '老師用管理連結不受影響');
+}
 // 投票貼文、清單
 const poll = await stu.op('post.create', { title: '投票', att: { type: 'poll', options: ['甲', '乙'] } });
 await stu2.op('react', { postId: poll.id, kind: 'poll', value: 1 });
 ok(!!(await stu.wait((m) => m.t === 'react' && m.r.k === 'poll' && m.r.v === 2)), '投票貼文同步');
+// 附件網址不能是會執行程式的網址
+for (const url of ['javascript:alert(1)', ' java\nscript:alert(1)', 'data:text/html,x', '//evil.example/x']) {
+  let blocked = false;
+  try { await stu.op('post.update', { id: poll.id, att: { type: 'image', url } }); } catch (e) { blocked = /bad_field/.test(e.message); }
+  ok(blocked, '擋下危險的附件網址：' + JSON.stringify(url.slice(0, 16)));
+}
+{
+  const bad = await stu.op('post.create', { title: '危險連結', att: { type: 'link', url: 'https://a.example', image: 'javascript:alert(1)' } });
+  await sleep(100);
+  ok(!JSON.stringify(stu.msgs).includes('javascript:alert'), '新增貼文時丟掉危險的附件');
+  await stu.op('post.delete', { id: bad.id });
+  const r = await fetch(BASE + '/api/auth/logout', { method: 'POST', headers: { origin: 'https://evil.example' } });
+  ok(r.status === 403, '其他網站不能代替使用者送出操作');
+}
 const cl = await stu.op('post.create', { title: '清單', att: { type: 'checklist', items: [{ text: 'a', done: false }] } });
 await stu2.op('check.toggle', { postId: cl.id, index: 0 });
 ok(!!(await stu.wait((m) => m.t === 'post' && m.post.id === cl.id && m.post.att.items[0].done)), '勾選清單同步');

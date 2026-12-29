@@ -50,6 +50,9 @@ export default {
     const path = url.pathname;
     if (!path.startsWith('/api/')) return env.ASSETS.fetch(request);
     const secure = url.protocol === 'https:';
+    // 其他網站不能借用使用者的登入身分送出操作或連進看板
+    const origin = request.headers.get('origin');
+    if (origin && origin !== url.origin && (request.method !== 'GET' || request.headers.get('upgrade') === 'websocket')) return json({ error: 'bad_origin' }, 403);
 
     try {
       // ---------- 設定與登入 ----------

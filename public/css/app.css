@@ -726,6 +726,8 @@ html:has(.home), html:has(.admin) { overflow-x: clip; }
 .hero.has-art { display: grid; grid-template-columns: 1.05fr 1fr; gap: 30px; align-items: center; text-align: left; padding: 36px 0 20px; }
 .hero.has-art p { margin-left: 0; }
 .hero.has-art .join-row { margin: 0; }
+.compare-btn { margin-top: 14px; min-height: 44px; color: var(--text); text-decoration: none; }
+.compare-btn small { font-size: 13px; font-weight: 400; color: var(--text-2); }
 .hero-art { position: relative; }
 .hero-art img { width: 100%; height: auto; border-radius: 28px; box-shadow: 0 30px 60px -20px rgb(var(--accent-rgb) / .35); display: block; }
 .hero-art::after { content: ''; position: absolute; inset: auto -12px -12px auto; width: 90px; height: 90px; border-radius: 50%; background: var(--grad); opacity: .18; z-index: -1; }

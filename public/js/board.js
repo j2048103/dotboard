@@ -1,6 +1,6 @@
 import { ico } from './icons.js';
 // 看板頁面
-import { friendlyError, backToTop, motionLogo, daysLeft, EXPIRE_WARN_DAYS, fmtDay } from './util.js';
+import { badUrl, friendlyError, backToTop, motionLogo, daysLeft, EXPIRE_WARN_DAYS, fmtDay } from './util.js';
 import { $, $$, h, esc, toast, modal, confirmDialog, promptDialog, popMenu, closeMenus, timeAgo, fmtDate, throttle, debounce,
   copyText, colorFor, initials, store, youtubeId, fileSize, uid } from './util.js';
 import { md, plain } from './md.js';
@@ -530,7 +530,7 @@ export class BoardView {
       case 'drawing':
         return h('div.att.att-image' + (a.type === 'drawing' ? '.drawing' : ''),
           h('img', { src: a.url, alt: a.name || p.title || '圖片', loading: 'lazy', draggable: false, referrerpolicy: 'no-referrer',
-            onclick: big ? () => window.open(a.url, '_blank') : null }),
+            onclick: big && !badUrl(a.url) ? () => window.open(a.url, '_blank', 'noopener') : null }),
           a.credit ? h(a.source ? 'a.img-credit' : 'span.img-credit', a.source ? { href: a.source, target: '_blank', rel: 'noopener', onclick: (e) => e.stopPropagation() } : {}, '📷 ' + a.credit) : null);
       case 'video': {
         const id = youtubeId(a.url);

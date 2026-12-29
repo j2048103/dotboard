@@ -4,6 +4,8 @@ export const $ = (sel, root = document) => root.querySelector(sel);
 export const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
 // h('div.card#x', {onclick, style, ...}, ...children)
+// 網址開頭是 javascript: 之類的一律不用（瀏覽器會忽略網址裡的空白和控制字元，所以先去掉再比對）
+export const badUrl = (u) => /^(javascript|vbscript|data:text)/i.test(String(u).replace(/[\u0000-\u0020]+/g, ''));
 export function h(tag, attrs, ...children) {
   const m = tag.match(/^([a-z0-9-]+)?((?:[.#][\w-]+)*)$/i);
   const el = document.createElement((m && m[1]) || 'div');
@@ -20,6 +22,7 @@ export function h(tag, attrs, ...children) {
   if (attrs) {
     for (const [k, v] of Object.entries(attrs)) {
       if (v === undefined || v === null || v === false) continue;
+      if ((k === 'href' || k === 'src') && badUrl(v)) continue;
       if (k.startsWith('on') && typeof v === 'function') el.addEventListener(k.slice(2).toLowerCase(), v);
       else if (k === 'style' && typeof v === 'object') {
         for (const [sk, sv] of Object.entries(v)) {
@@ -278,7 +281,7 @@ const FRIENDLY = {
   no_quiz: '目前沒有進行中的題目', no_review: '目前沒有進行中的互評', empty: '內容不能空白',
   not_found: '找不到這個項目，可能已被刪除', post_not_found: '這則貼文已被刪除', not_in_trash: '回收筒裡找不到這則貼文',
   exists: '已經存在了', too_large: '檔案太大了', login_required: '請先登入', not_teacher: '你的帳號還沒有老師權限',
-  password: '密碼不正確', deleted: '這個看板已被刪除', owned: '這個看板已經有擁有者了', bad_email: 'Email 格式不正確',
+  password: '密碼不正確', too_many: '密碼輸錯太多次，請 10 分鐘後再試', deleted: '這個看板已被刪除', owned: '這個看板已經有擁有者了', bad_email: 'Email 格式不正確',
   uploads_off: '老師目前沒有開放上傳檔案', upload_rate: '上傳太頻繁了，請過幾分鐘再試',
   board_full: '這個看板的檔案空間滿了，請老師另外開一個新看板繼續使用',
   board_full_posts: '這個看板的貼文數量已經到上限了', slow_down: '發得太快了，請稍等一下再試',

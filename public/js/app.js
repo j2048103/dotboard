@@ -150,7 +150,9 @@ function home() {
       h('div.hero-text',
         h('h1', '大家的想法，', h('br'), h('span.grad', '一起貼上來。')),
         h('p', teacher ? '從下方範本開一個新看板，或打開你的看板繼續上課。' : '輸入老師給的看板代碼，或用手機掃 QR Code，就能加入。'),
-        h('div.join-row', joinInput, h('button.btn.primary', { onclick: join }, '加入看板'))),
+        h('div.join-row', joinInput, h('button.btn.primary', { onclick: join }, '加入看板')),
+        // 給老師和還沒登入的人看；登入後不是老師（學生）就不顯示
+        SITE.compare && (!u || teacher) ? h('a.btn.compare-btn', { href: SITE.compare, target: '_blank', rel: 'noopener' }, '❓ 不知道選哪個？', h('small', '老師看這裡')) : null),
       h('div.hero-art', h('img', { src: art('hero'), alt: '老師和學生一起使用點點板', width: 1536, height: 1024 })),
     ),
     teacher ? createSec : null,
@@ -349,7 +351,7 @@ async function openBoardPage(id) {
     if (e.error === 'login_required') { const ok = await loginGate(info); return ok ? openBoardPage(id) : go('/'); }
     if (e.error === 'domain') return centerMsg('🏫', '這個看板只限特定學校帳號', `請改用 @${(info.allowedDomain || '').replace(/^@/, '')} 的 Google 帳號登入。`, false, true);
     if (e.error === 'deleted') return centerMsg('🗑', '這個看板已被刪除', '');
-    return centerMsg('😵', '無法進入看板', e.error || '');
+    return centerMsg('😵', '無法進入看板', friendlyError(e.error));
   }
   if (pw) store.set('pw:' + id, pw);
   const sync = new BoardSync({ boardId: id, cid, name, pw, key });

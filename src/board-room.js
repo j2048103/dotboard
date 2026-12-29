@@ -105,12 +105,21 @@ const BOARD_FIELDS = {
 // 這些設定改變時，每個人看得到的貼文會不同，需要重送快照
 const VISIBILITY_FIELDS = ['moderation', 'hiddenUntilReveal', 'showAuthor', 'permission'];
 
+// 附件裡的網址只接受 http(s) 或本站上傳的檔案，擋掉 javascript: 之類會執行程式的網址
+const URL_KEYS = ['url', 'image', 'source', 'thumbnail', 'href', 'src', 'poster'];
+const safeAttUrl = (u) => u === null || u === '' || (typeof u === 'string' && u.length <= 4000 && (/^https?:\/\/[^\s]+$/i.test(u) || /^\/api\/boards\/[a-z0-9]{4,16}\/files\/[a-z0-9]{8,32}$/.test(u)));
+const safeAtt = (v) => Object.entries(v).every(([k, x]) => (URL_KEYS.includes(k) ? safeAttUrl(x) : !x || typeof x !== 'object' || safeAtt(x)));
+
+// 看板密碼：同一個網路 10 分鐘內最多輸錯 60 次
+const PW_MAX_FAILS = 60;
+const PW_WINDOW = 10 * 60 * 1000;
+
 const POST_FIELDS = {
   sectionId: (v) => v === null || (typeof v === 'string' && v.length <= 20),
   title: (v) => typeof v === 'string' && v.length <= 300,
   body: (v) => typeof v === 'string' && v.length <= 20000,
   color: (v) => COLORS.includes(v),
-  att: (v) => v === null || (typeof v === 'object' && JSON.stringify(v).length <= 200000),
+  att: (v) => v === null || (typeof v === 'object' && JSON.stringify(v).length <= 200000 && safeAtt(v)),
   x: (v) => typeof v === 'number' && isFinite(v),
   y: (v) => typeof v === 'number' && isFinite(v),
   w: (v) => typeof v === 'number' && v >= 120 && v <= 900,
@@ -248,14 +257,14 @@ export class BoardRoom extends DurableObject {
     }
     if (path === '/join' && request.method === 'POST') {
       const body = await request.json().catch(() => ({}));
-      const auth = await this.authenticate({ ...body, user });
+      const auth = await this.authenticate({ ...body, user, ip: request.headers.get('cf-connecting-ip') || '' });
       if (auth.error) return json({ error: auth.error }, 401);
       return json({ ok: true, role: auth.role, title: this.board.title, icon: this.board.icon, cid: auth.cid, name: auth.name });
     }
     if (path === '/ws') {
       if (request.headers.get('upgrade') !== 'websocket') return json({ error: 'expected_websocket' }, 426);
       const q = url.searchParams;
-      const auth = await this.authenticate({ cid: q.get('cid'), name: q.get('name'), pw: q.get('pw'), k: q.get('k'), user });
+      const auth = await this.authenticate({ cid: q.get('cid'), name: q.get('name'), pw: q.get('pw'), k: q.get('k'), user, ip: request.headers.get('cf-connecting-ip') || '' });
       if (auth.error) return json({ error: auth.error }, 401);
       const pair = new WebSocketPair();
       const sid = rid(8);
@@ -322,7 +331,17 @@ export class BoardRoom extends DurableObject {
     return !d || (!!email && email.endsWith('@' + d));
   }
 
-  async authenticate({ cid, name, pw, k, user }) {
+  // 防止有人一直猜看板密碼：只計算輸錯的次數，全班共用同一個網路也夠用
+  pwTries(ip, failed) {
+    if (!this.tries) this.tries = new Map();
+    const t = Date.now();
+    let r = this.tries.get(ip);
+    if (!r || t > r.until) { r = { n: 0, until: t + PW_WINDOW }; if (this.tries.size > 500) this.tries.clear(); }
+    if (failed) { r.n++; this.tries.set(ip, r); }
+    return r.n >= PW_MAX_FAILS;
+  }
+
+  async authenticate({ cid, name, pw, k, user, ip = '' }) {
     if (this.meta.deleted) return { error: 'deleted' };
     if (user) { cid = 'g:' + (user.sub || user.email); name = user.name || user.email.split('@')[0]; }
     if (!cid || typeof cid !== 'string' || cid.length > 80) return { error: 'bad_client' };
@@ -335,7 +354,9 @@ export class BoardRoom extends DurableObject {
     if (this.board.loginRequired && !user) return { error: 'login_required' };
     if (!this.domainOk(email) && (this.board.loginRequired || this.board.allowedDomain)) return { error: user ? 'domain' : 'login_required' };
     if (this.meta.pwHash) {
-      if (!pw || (await sha256(this.meta.salt + ':pw:' + pw)) !== this.meta.pwHash) return { error: 'password' };
+      if (!pw) return { error: 'password' };
+      if (this.pwTries(ip)) return { error: 'too_many' };
+      if ((await sha256(this.meta.salt + ':pw:' + pw)) !== this.meta.pwHash) { this.pwTries(ip, true); return { error: 'password' }; }
     }
     return { cid, name, email, role: this.board.permission };
   }
